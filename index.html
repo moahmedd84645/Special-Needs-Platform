@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة امتحانات سيكولوجية ذوي الاحتياجات الخاصة</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#b9defe',
+                            300: '#7cc2fd',
+                            400: '#36a2fc',
+                            500: '#0c85eb',
+                            600: '#0267ca',
+                            700: '#0252a3',
+                            800: '#064686',
+                            900: '#0b3b6f',
+                            950: '#07254a',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        /* Progress Circle */
+        .circle-bg {
+            fill: none;
+            stroke: #e2e8f0;
+            stroke-width: 3.8;
+        }
+        .dark .circle-bg {
+            stroke: #334155;
+        }
+        .circle {
+            fill: none;
+            stroke: #10b981;
+            stroke-width: 3.8;
+            stroke-linecap: round;
+            transition: stroke-dasharray 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-primary-500 selection:text-white">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 w-full border-b border-slate-200 dark:border-slate-800 glass transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goToDashboard()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-primary-500/20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg bg-gradient-to-r from-primary-600 to-indigo-600 dark:from-primary-400 dark:to-indigo-400 bg-clip-text text-transparent">سيكولوجيا</span>
+                    <span class="text-xs block text-slate-500 dark:text-slate-400 -mt-1 font-semibold">منصة الامتحانات والتقييم الذاتي</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <!-- Theme Toggle Button -->
+                <button onclick="toggleDarkMode()" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-300" aria-label="تبديل الوضع">
+                    <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <!-- ================= VIEW 1: DASHBOARD ================= -->
+        <div id="dashboard-view" class="space-y-8 animate-fade-in">
+            <!-- Hero Banner -->
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-primary-900 via-indigo-950 to-slate-950 text-white p-6 sm:p-10 shadow-xl border border-primary-800/20">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-primary-500/20 text-primary-300 border border-primary-500/30">
+                        <span class="w-2 h-2 rounded-full bg-primary-400 animate-pulse"></span>
+                        منصة تفاعلية متكاملة
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        امتحانات مساق سيكولوجية ذوي الاحتياجات الخاصة
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        أهلاً بك زميلنا العزيز في المنصة الأكاديمية الشاملة. صممت هذه الأسئلة بعناية فائقة لتطابق مستويات الفهم والتحليل والتطبيق للامتحانات الجامعية المعتمدة. اختر فصلاً محدداً للاستعداد أو خض الامتحان الشامل المباشر.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-slate-300">
+                        <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 5 فصول مدمجة</span>
+                        <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 90 سؤال أكاديمي دقيق</span>
+                        <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> مراجعة فورية وشروح تفصيلية</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-950/50 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.907c.961 0 1.36 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 block font-semibold">المعدل العام للمستخدم</span>
+                        <span id="stat-avg" class="text-xl font-bold">--%</span>
+                    </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 block font-semibold">الاختبارات المنجزة</span>
+                        <span id="stat-count" class="text-xl font-bold">0</span>
+                    </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 block font-semibold">إجمالي زمن التفاعل</span>
+                        <span id="stat-time" class="text-xl font-bold">--</span>
+                    </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 block font-semibold">مستوى الحصيلة المعرفية</span>
+                        <span id="stat-badge" class="text-sm font-extrabold text-amber-600 dark:text-amber-400 block truncate">مبتدئ المعرفة</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter Quizzes Grid -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+                    <h2 class="text-xl font-extrabold flex items-center gap-2 text-slate-900 dark:text-slate-100">
+                        <span class="w-3 h-6 bg-primary-600 rounded-sm inline-block"></span>
+                        امتحانات الفصول الدراسية المحددة
+                    </h2>
+                    <span class="text-xs font-semibold text-slate-400">30 سؤالاً لكل فصل</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="chapter-cards-grid">
+                    <!-- Cards will be generated via Javascript dynamically -->
+                </div>
+            </div>
+
+            <!-- Comprehensive Exam Card -->
+            <div class="space-y-4 pt-4">
+                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+                    <h2 class="text-xl font-extrabold flex items-center gap-2 text-slate-900 dark:text-slate-100">
+                        <span class="w-3 h-6 bg-indigo-600 rounded-sm inline-block"></span>
+                        الامتحان الشامل والتقييم النهائي
+                    </h2>
+                </div>
+
+                <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl"></div>
+                    <div class="space-y-3 z-10 max-w-2xl">
+                        <div class="inline-flex items-center gap-1 bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-400 text-xs px-3 py-1 rounded-lg font-bold">
+                            🏆 امتحان الفاينال الشامل
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100">الامتحان التحليلي للمقرر بأكمله</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            يتكون هذا الاختبار من <strong class="text-indigo-600 dark:text-indigo-400">60 سؤالاً مدمجاً</strong> تم اختيارها وتوليدها بشكل عشوائي ذكي وموزع من كافة الفصول الدراسية الخمسة. مصمم بدقة لقياس مستويات التذكر والتحليل والتطبيق النهائي قبل الدخول للامتحان الفعلي بالكلية.
+                        </p>
+                        <div class="flex flex-wrap gap-4 text-xs font-bold text-slate-500 dark:text-slate-400">
+                            <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg> 60 سؤال MCQ</span>
+                            <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 60 دقيقة زمن كلي</span>
+                            <span class="flex items-center gap-1"><svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> تغطية كامل المنهج</span>
+                        </div>
+                    </div>
+                    <div class="shrink-0 z-10">
+                        <button onclick="startQuiz('comprehensive')" class="w-full md:w-auto px-8 py-4 rounded-2xl bg-gradient-to-tr from-primary-600 to-indigo-600 hover:from-primary-700 hover:to-indigo-700 text-white font-bold text-base shadow-lg shadow-indigo-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                            ابدأ الامتحان الشامل
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 2: QUIZ ARENA ================= -->
+        <div id="quiz-view" class="hidden space-y-6 max-w-4xl mx-auto animate-fade-in">
+            <!-- Sticky Active Stats Bar -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center justify-between shadow-sm sticky top-16 z-30">
+                <div class="flex items-center gap-3">
+                    <button onclick="confirmExit()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-500 dark:text-slate-400" title="خروج">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                    </button>
+                    <div>
+                        <h4 id="active-quiz-title" class="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base">الفصل الأول: مدخل ذوي الاحتياجات</h4>
+                        <span id="active-quiz-subtitle" class="text-xs block text-slate-500 dark:text-slate-400 font-semibold">المحور: التقييم والمطابقة الأكاديمية</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <!-- Interactive Active Timer -->
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-extrabold text-sm sm:text-base shrink-0" id="timer-badge">
+                        <span class="w-2.5 h-2.5 rounded-full bg-primary-500 animate-pulse inline-block" id="timer-dot"></span>
+                        <span id="quiz-timer">--:--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Progress and Track Indicator -->
+            <div class="space-y-2">
+                <div class="flex justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+                    <span id="progress-text">سؤال 1 من 30</span>
+                    <span id="progress-percent">0% منجز</span>
+                </div>
+                <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+                    <div id="progress-bar-fill" class="bg-gradient-to-r from-primary-500 to-indigo-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Quiz Main Question Card -->
+            <div id="question-card" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-sm transition-all relative overflow-hidden">
+                <div class="space-y-3">
+                    <span class="inline-flex items-center gap-1 bg-primary-100 dark:bg-primary-950/50 text-primary-700 dark:text-primary-400 text-xs px-2.5 py-1 rounded-lg font-bold" id="question-category">
+                        التحليل والربط المفاهيمي
+                    </span>
+                    <h3 id="question-text" class="text-base sm:text-lg font-extrabold leading-relaxed text-slate-900 dark:text-slate-100">
+                        تحميل محتوى السؤال التفاعلي...
+                    </h3>
+                </div>
+
+                <!-- MCQs Option Container -->
+                <div class="grid grid-cols-1 gap-3" id="options-container">
+                    <!-- Options buttons will be injected dynamically -->
+                </div>
+
+                <!-- Explanation Box (Initially Hidden) -->
+                <div id="explanation-box" class="hidden rounded-2xl border border-emerald-200/50 dark:border-emerald-950 bg-emerald-50/50 dark:bg-emerald-950/20 p-5 space-y-2 animate-fade-in">
+                    <div class="flex items-start gap-2 text-emerald-800 dark:text-emerald-400 font-extrabold text-sm">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        التحليل السيكولوجي الدقيق للشرح:
+                    </div>
+                    <p id="explanation-text" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
+                        تحليل الفلسفة الأكاديمية وراء الإجابة الصحيحة بناءً على المقرر المعتمد.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigation Controls & Footer actions -->
+            <div class="flex items-center justify-between gap-4">
+                <button id="prev-btn" onclick="goToPrevQuestion()" class="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 font-extrabold text-sm text-slate-700 dark:text-slate-300 disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1.5">
+                    السابق
+                </button>
+
+                <div class="flex items-center gap-2">
+                    <button id="check-btn" onclick="checkAnswer()" class="px-6 py-3 rounded-xl bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 font-extrabold text-sm hover:opacity-90 active:scale-[0.98] transition-all">
+                        تأكيد الإجابة
+                    </button>
+                    <button id="next-btn" onclick="goToNextQuestion()" class="hidden px-6 py-3 rounded-xl bg-gradient-to-tr from-primary-600 to-indigo-600 hover:from-primary-700 hover:to-indigo-700 text-white font-extrabold text-sm shadow-md shadow-primary-500/10 active:scale-[0.98] transition-all flex items-center gap-1.5">
+                        التالي
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Navigation Map Panel -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 shadow-sm">
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block border-b border-slate-100 dark:border-slate-800 pb-1.5">خريطة الأسئلة المباشرة:</span>
+                <div class="flex flex-wrap gap-2 justify-center" id="question-nav-map">
+                    <!-- Mini question bubbles generated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 3: RESULTS DASHBOARD ================= -->
+        <div id="results-view" class="hidden space-y-8 max-w-4xl mx-auto animate-fade-in">
+            <!-- Results Header Card -->
+            <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-lg text-center relative overflow-hidden">
+                <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:24px_24px]"></div>
+                
+                <div class="relative z-10 max-w-xl mx-auto space-y-6">
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">نتائج التقييم النهائي</h2>
+                    
+                    <!-- Circular percentage gauge -->
+                    <div class="relative w-44 h-44 mx-auto flex items-center justify-center">
+                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 44 44">
+                            <circle class="circle-bg" cx="22" cy="22" r="18.5" />
+                            <circle id="gauge-circle" class="circle" cx="22" cy="22" r="18.5" stroke-dasharray="0 100" />
+                        </svg>
+                        <div class="absolute flex flex-col items-center">
+                            <span id="result-percent" class="text-3xl font-black tracking-tight">--%</span>
+                            <span id="result-badge" class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400 -mt-1 block">امتياز</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">لقد انتهيت بنجاح من اختبار:</p>
+                        <h3 id="result-quiz-title" class="text-lg font-extrabold text-slate-900 dark:text-slate-100">الفصل الأول: مدخل ذوي الاحتياجات</h3>
+                    </div>
+
+                    <!-- Statistics Bar grid -->
+                    <div class="grid grid-cols-3 gap-2 py-4 border-y border-slate-100 dark:border-slate-800/80 text-center">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-400 block">إجمالي الأسئلة</span>
+                            <span id="result-total-q" class="text-lg font-black text-slate-800 dark:text-slate-100">--</span>
+                        </div>
+                        <div class="border-x border-slate-100 dark:border-slate-800/80">
+                            <span class="text-xs font-semibold text-slate-400 block">إجابات صحيحة</span>
+                            <span id="result-correct" class="text-lg font-black text-emerald-600 dark:text-emerald-400">--</span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-slate-400 block">الزمن المستهلك</span>
+                            <span id="result-time" class="text-lg font-black text-primary-600 dark:text-primary-400">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <button onclick="restartActiveQuiz()" class="px-6 py-3 rounded-xl bg-gradient-to-tr from-primary-600 to-indigo-600 text-white font-bold text-sm active:scale-[0.98] transition-all shadow-md shadow-primary-500/10">
+                            إعادة المحاولة والاستبصار
+                        </button>
+                        <button onclick="goToDashboard()" class="px-6 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm transition-colors">
+                            العودة إلى لوحة التحكم الرئيسية
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- In-depth Answer Review panel -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-slate-100">مراجعة الأسئلة وتفكيك الحلول المفاهيمية</h3>
+                </div>
+
+                <div class="space-y-4" id="answers-review-list">
+                    <!-- Dynamically populated card reviews -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Custom Dialog Modal (Custom non-blocking confirm dialog inside iframe environment) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-sm hidden animate-fade-in">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 space-y-4 shadow-xl">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">هل أنت متأكد من رغبتك في الخروج؟</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                ستفقد تقدمك الحالي والدرجات غير المسجلة في هذا الاختبار فور المغادرة.
+            </p>
+            <div class="flex items-center gap-3 justify-end">
+                <button onclick="closeExitModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400">تراجع</button>
+                <button onclick="exitQuizConfirmed()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white shadow-sm hover:bg-rose-700">نعم، خروج</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 text-center text-xs text-slate-500 dark:text-slate-400 font-semibold mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>منصة سيكولوجية ذوي الاحتياجات الخاصة التفاعلية - مسار الكلية الجامعي © 2026</p>
+            <p class="text-slate-400 dark:text-slate-500">تم التطوير لتلبية مراجعات التكيف، الدمج التربوي والإرشاد النفسي</p>
+        </div>
+    </footer>
+
+    <!-- Web Audio & Core JS Processing -->
+    <script>
+        // Audio Synthesizer (Zero-asset sound system using Web Audio API)
+        const playSynthTone = (type) => {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // E5
+                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.25);
+                } else if (type === 'wrong') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(220.00, ctx.currentTime); // A3
+                    osc.frequency.setValueAtTime(146.83, ctx.currentTime + 0.12); // D3
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.35);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(450.00, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.04, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.08);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.08);
+                }
+            } catch (err) {
+                console.log("Audio not allowed yet or browser restriction:", err);
+            }
+        };
+
+        // Dark Mode Logic
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+            document.getElementById('sun-icon').classList.toggle('hidden', !isDark);
+            document.getElementById('moon-icon').classList.toggle('hidden', isDark);
+            playSynthTone('click');
+        }
+
+        if (localStorage.getItem('darkMode') === 'enabled' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            document.getElementById('sun-icon').classList.remove('hidden');
+            document.getElementById('moon-icon').classList.add('hidden');
+        }
+
+        // Complete 90 High-Quality Academic MCQs Database
+        const quizDatabase = {
+            chapter1: [
+                {
+                    text: "تعرض شاب لحادث سير أدى لتمزق كامل في العصب البصري، ففقد القدرة على الإبصار تماماً. في هذا السياق، ما هو التصنيف العلمي الدقيق لـ \"تمزق العصب البصري\"؟",
+                    category: "التحليل الطبي البيولوجي",
+                    options: [
+                        "عجز (Disability)",
+                        "قصور (Impairment)",
+                        "إعاقة (Handicap)",
+                        "تأخر تطوري تفاعلي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "القصور (Impairment) يمثل المستوى البيولوجي أو الطبي الصرف، ويتعلق بفقدان أو خلل في وظيفة عضو من أعضاء الجسم أو تركيبته التشريحية الفسيولوجية كالعصب البصري."
+                },
+                {
+                    text: "طالب جامعي كفيف متميز أكاديمياً، يواجه صعوبة بالغة في إعداد أبحاثه لأن مكتبة الجامعة لا تحتوي على مراجع بطريقة \"برايل\" أو برمجيات قارئ الشاشة. مأزق الطالب في هذا السيناريو يعتبر مصداقاً لمفهوم:",
+                    category: "الأبعاد السوسيولوجية للإعاقة",
+                    options: [
+                        "القصور البيولوجي الذاتي",
+                        "العجز الوظيفي الأساسي",
+                        "الإعاقة (Handicap) الناتجة عن حواجز البيئة",
+                        "الاضطراب المعرفي التطوري"
+                    ],
+                    correctIndex: 2,
+                    explanation: "الإعاقة (Handicap) هي المستوى الاجتماعي والبيئي، وتمثل العقبة الناتجة عن عدم تهيئة العالم المحيط بالشخص (المكتبة في هذه الحالة) لتلائم احتياجه للتسهيلات."
+                },
+                {
+                    text: "إذا قمنا بتهيئة الطرقات والمباني، وتوفير الكتب بطريقة برايل وبرمجيات ناطقة لشخص يعاني من تلف تام في شبكية العين؛ فما الذي يحدث وفقاً للنموذج الثلاثي الدولي؟",
+                    category: "إلغاء الإعاقة تكنولوجياً وبيئياً",
+                    options: [
+                        "يزول القصور والعجز وتظل الإعاقة قائمة",
+                        "تزول الإعاقة تماماً في هذا الإطار بينما يظل القصور والعجز وظيفياً وطبياً",
+                        "يزول العجز والقصور وتثبت الإعاقة مجتمعياً",
+                        "تتلاشى كافة المستويات الطبية والاجتماعية للشخص"
+                    ],
+                    correctIndex: 1,
+                    explanation: "توفير التسهيلات يزيل حواجز البيئة المجتمعية وبالتالي يمحو 'الإعاقة'. لكن النقص البيولوجي (تلف الشبكية = قصور) وعدم القدرة على الإبصار (عجز) يظلان موجودين طبياً ووظيفياً."
+                },
+                {
+                    text: "يرى أحد المدراء أن توظيف الأشخاص ذوي الإعاقة هو مجرد \"عمل خيري إنساني\" بدافع الشفقة وتقديم المساعدة المادية لهم دون البحث في إمكاناتهم الحقيقية للتطوير المهني. أي الاتجاهات المجتمعية يتبنى هذا المدير؟",
+                    category: "الاتجاهات التاريخية والمجتمعية",
+                    options: [
+                        "الاتجاه الطبي التقويمي",
+                        "الاتجاه السلبي (النموذج الإحساني)",
+                        "الاتجاه البيئي الاجتماعي الحديث",
+                        "الاتجاه الحقوقي التشريعي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "النموذج الإحساني ينظر للشخص كضحية مستسلمة تستدعي الشفقة والصدقات، مكرساً التبعية ومهملاً للحقوق الأصيلة والقدرات الكامنة."
+                },
+                {
+                    text: "عندما تركز مؤسسة تأهيلية بالكامل على الجوانب الجراحية والطبية لإعادة الشخص ذي الإعاقة الحركية لمعايير \"الجسد الطبيعي\"، متجاهلة التكيف الاجتماعي ونقد جودة البيئة المحيطة، فإنها تعتمد فلسفة:",
+                    category: "تحليل النماذج المؤسسية",
+                    options: [
+                        "الاتجاه الحقوقي الشامل",
+                        "الاتجاه الاجتماعي البيئي",
+                        "الاتجاه الطبي الإعاقة كمشكلة صحية فردية",
+                        "الاتجاه الرعائي الإحساني"
+                    ],
+                    correctIndex: 2,
+                    explanation: "الاتجاه الطبي يعتبر الإعاقة مشكلة داخل الشخص كـ 'مرض' يجب 'إصلاحه' طبياً ليقترب من المعيار الطبيعي السائد، ملقياً بلوم الفشل على الجسد المريض."
+                },
+                {
+                    text: "أي من العبارات التالية تعكس بدقة الفلسفة الثورية لـ \"الاتجاه البيئي الاجتماعي\" الحديث نحو الإعاقة؟",
+                    category: "النظرية المعاصرة في التربية الخاصة",
+                    options: [
+                        "الإعاقة حتمية بيولوجية لا علاج لها وتتطلب دور رعاية خاصة دائماً",
+                        "الإعاقة ليست صفة ملتصقة بالفرد كلياً بل تصنعها البيئة والمباني والمواقف غير المهيأة",
+                        "الشخص الكفيف مريض يحتاج لعمل جراحي حصري قبل دمجه في المدارس العادية",
+                        "دعم ذوي الاحتياجات هو مكرمة مجتمعية واختيارية تخضع لرغبة الأفراد الأصحاء"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الاتجاه البيئي الاجتماعي يرى أن المشكلة في البيئة وليس في الشخص. مستخدم الكرسي ليس معاقاً في شارع ممهد ومنحدرات ومصاعد تيسيرية، بل يصبح معاقاً عند مواجهة درج مرتفع."
+                },
+                {
+                    text: "في اتفاقية حقوق الأشخاص ذوي الإعاقة (CRPD) لعام 2006، يُلزم البند الخاص بـ \"إمكانية الوصول\" الدول الموقعة بـ:",
+                    category: "التشريعات والاتفاقيات الدولية",
+                    options: [
+                        "صرف إعانات معيشية مجانية دون الحاجة لتهيئة المواصلات والاتصالات",
+                        "تهيئة البيئة الفيزيائية والنقل والإنترنت وتوفير لغات برايل والإشارة كحق لدمجهم",
+                        "عزل ذوي الاحتياجات الخاصة في مراكز تأهيل مغلقة لحمايتهم من المجتمع",
+                        "السماح للمؤسسات برفض دمج المعاقين في حال ارتفاع تكلفة التعديلات الهندسية"
+                    ],
+                    correctIndex: 1,
+                    explanation: "بند إمكانية الوصول في اتفاقية 2006 يفرض تهيئة المباني والنقل والمعلومات كالتزام حقوقي وقانوني لا يمكن التفاوض عليه."
+                },
+                {
+                    text: "يلتزم أصحاب الأعمال والشركات التي تزيد عن حجم معين بتعيين نسبة (5%) من الأشخاص ذوي الإعاقة بموجب التشريعات المحلية. ما هو الاسم العلمي والقانوني لهذا النظام؟",
+                    category: "التمكين الاقتصادي والتشريع",
+                    options: [
+                        "الترتيبات التيسيرية المعقولة",
+                        "نظام الكوتا (Quota System)",
+                        "الأهلية القانونية المعفاة",
+                        "الإعفاء الجمركي الموجه"
+                    ],
+                    correctIndex: 1,
+                    explanation: "نظام الكوتا (Quota System) هو آلية تشريعية ملزمة تفرض توظيف نسبة مئوية من الأشخاص ذوي الإعاقة لضمان تكافؤ الفرص الاقتصادية."
+                },
+                {
+                    text: "ما المقصود بمصطلح \"الترتيبات التيسيرية المعقولة\" في الفلسفة القانونية الحديثة للإعاقة؟",
+                    category: "التشريعات والتحليل القانوني",
+                    options: [
+                        "توفير عمليات جراحية وأدوية باهظة ومجانية بالكامل للشخص في منزله",
+                        "التعديلات والتحويرات اللازمة التي لا تفرض عبئاً غير متناسب لضمان تمتع ذوي الإعاقة بالحقوق",
+                        "إعفاء الفرد تماماً من المسؤولية والمحاسبة أمام القوانين الجنائية والمدنية",
+                        "تقديم منح دراسية حصرية في جامعات معزولة ومستقلة تماماً للموهوبين"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الترتيبات التيسيرية المعقولة هي التعديلات الموضعية البسيطة (كمترجم إشارة في محكمة أو لجنة خاصة) لتأمين الحق دون إلحاق ضرر فادح أو عبء مالي يعيق المؤسسة."
+                },
+                {
+                    text: "طفل ولد بخلل جيني أدى لضمور في الحبل الشوكي مما سبب له شللاً سفلياً يمنعه من الوقوف واستخدام الدرج. حدد المستويات الثلاثة على التوالي (قصور - عجز - إعاقة):",
+                    category: "التطبيق المفاهيمي للنموذج الثلاثي",
+                    options: [
+                        "الشلل السفلي - تضرر الحبل الشوكي - غياب المصعد في المدرسة",
+                        "تضرر الحبل الشوكي - عدم القدرة على صعود الدرج - غياب المنحدرات والمصاعد",
+                        "غياب المنحدرات - عدم القدرة على المشي - ضمور الحبل الشوكي",
+                        "عدم القدرة على الحركة - غياب المنحدرات - الشلل السفلي البيولوجي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "تضرر الحبل الشوكي هو تلف تشريحي عضوي (قصور)، عدم القدرة على الوقوف وصعود الدرج هو ضعف وظيفي ناتج عن القصور (عجز)، وغياب المنحدرات والمصاعد هو الحاجز البيئي المصطنع (إعاقة)."
+                },
+                {
+                    text: "أي من النماذج التالية يعتبر الإعاقة \"جزءاً طبيعياً أصيلاً من التنوع البشري والتعددية الإنسانية\" مثل الاختلاف في العرق أو اللون، ويرفض وصمها بالخلل المطلق؟",
+                    category: "نماذج فهم الإعاقة",
+                    options: [
+                        "الاتجاه الطبي التقويمي",
+                        "الاتجاه الحقوقي الإنساني الشامل",
+                        "الاتجاه البيئي المتوازن",
+                        "الاتجاه السلبي الإحساني"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الاتجاه الحقوقي يعتبر الإعاقة جزءاً من الهوية والتنوع البشري، مكرساً القبول الإنساني والمساواة الكاملة والمواطنة النشطة."
+                },
+                {
+                    text: "عند تشخيص فرد بوجود \"قصور في وظيفة شبكية العين\"، أي من الأدوار التالية يمثل تدخلاً مباشراً لتقليل مستوى \"العجز\" الوظيفي تحديداً؟",
+                    category: "أولويات الممارسة التأهيلية",
+                    options: [
+                        "إلقاء محاضرات توعية للمجتمع لمنع التنمر وتعديل الأرصفة",
+                        "تدريب الفرد على استخدام العصا البيضاء وأدوات برايل لتمكينه من الحركة والقراءة بمفرده",
+                        "صرف معاشات تقاعد كاملة دون برامج تدريب لتقليل اعتماديته",
+                        "الاستعانة بالمستشفيات للتدخل العلاجي السريري الذي قد ينجح أو يفشل"
+                    ],
+                    correctIndex: 1,
+                    explanation: "تقليل العجز (المستوى الوظيفي) يرتكز بالكامل على تدريب الفرد وتزويده بمهارات وأدوات تعويضية تسد الفجوة الوظيفية وتسمح له بأداء المهام اليومية."
+                },
+                {
+                    text: "تربط بعض الموروثات الثقافية في المجتمعات التقليدية ولادة طفل ذي إعاقة باللعنات أو الذنوب العائلية. كيف يفسر علم النفس تأثير هذا العامل في تشكيل الاتجاهات؟",
+                    category: "الأبعاد النفس-اجتماعية للاتجاهات",
+                    options: [
+                        "يؤثر مباشرة في انخفاض معدل الكوتا التشريعية بالدولة",
+                        "يرسخ الوصمة الاجتماعية والخرافات التي تعيق تقبل الأسرة وتؤخر دمج الطفل وتأهيله",
+                        "يؤدي لتعديل فوري في القوانين والأنظمة المعمارية للمباني الجديدة",
+                        "يقلل من مستويات التباعد المعرفي المكتشف في صعوبات التعلم"
+                    ],
+                    correctIndex: 1,
+                    explanation: "المعتقدات والموروثات الخاطئة والربط السحري باللعنات يولد وصمة اجتماعية مدمرة وعزلاً قسرياً للطفل من عائلته خوفاً من الخجل المجتمعي."
+                },
+                {
+                    text: "كيف تؤثر التغطية الإعلامية التي تظهر الشخص ذي الإعاقة كـ \"بطل خارق لا يخطئ\" أو \"ضحية عاجزة تثير البكاء\" على مسار الدمج النفسي والاجتماعي؟",
+                    category: "الإعلام والاتجاهات المجتمعية",
+                    options: [
+                        "تخدم دمجهم لأنها تبرز قدرات خارقة غير مألوفة لدى الآخرين",
+                        "تعزز القوالب النمطية المشوهة وتبعد المجتمع عن رؤيتهم كأفراد عاديين لهم حقوق وواجبات متوازنة",
+                        "تسرع من تشخيص اضطرابات التوحد والاضطرابات السلوكية",
+                        "تلغي الحاجة للتوليف الإرشادي أو الترتيبات التيسيرية المعقولة"
+                    ],
+                    correctIndex: 1,
+                    explanation: "المبالغة والتهويل والتبسيط في الدراما والسينما (قوالب خارق أو مسكين عاجز) تعزز الحواجز السلوكية والوصمة النفسية لدى أفراد المجتمع بدلاً من ترسيخ مفهوم المساواة."
+                },
+                {
+                    text: "حق الشخص ذي الإعاقة في إدارة شؤونه المالية والقانونية والمدنية بمفرده أو بآليات مساعدة مع الحفاظ الكامل على إرادته وقراراته يُصطلح عليه حقوقياً بـ:",
+                    category: "المصطلحات الحقوقية والقانونية",
+                    options: [
+                        "الحماية من الاستغلال المالي",
+                        "الأهلية القانونية الكاملة (Legal Capacity)",
+                        "الترتيبات المعمارية التيسيرية",
+                        "المساندة والمواطنة الرعائية"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الأهلية القانونية تضمن كرامة الفرد واعتراف القانون به كشخص مسؤول، وتدعم خياراته دون سلب إرادته أو تسليمها لأوصياء بشكل متعسف."
+                },
+                {
+                    text: "ما هو التفسير العلمي لعبارة \"القصور والعجز قدر بيولوجي، أما الإعاقة فهي قرار مجتمعي\"؟",
+                    category: "الفلسفة التربوية الحديثة",
+                    options: [
+                        "أن المجتمع يقرر متى يشفى المريض طبياً ويصح جسده",
+                        "أن الإعاقة لا تنشأ من المرض الجسدي بل من تصميم بيئات ومبان ومدن تناسب الأصحاء فقط",
+                        "أن القوانين بإمكانها التخلص الفوري من ضمور الخلايا العصبية والتلف التشريحي",
+                        "أن الشخص ذي الإعاقة يمكنه اختيار الشفاء بنفسه والتخلص من العجز الوظيفي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الإعاقة ليست عيباً ذاتياً في الفرد بل هي الحواجز التي يبنيها المجتمع برفضه مواءمة بيئاته وأنظمته للجميع. عدم وجود منحدر هو من 'يعيق' مستخدم الكرسي وليس عجزه عن المشي."
+                },
+                {
+                    text: "مواطن يستخدم كرسياً متحركاً تمكن من دخول مقر بريد حكومي بسهولة، وتأدية معاملته بمفرده لوجود منحدرات تيسيرية ومصاعد مهيأة. كيف توصف حالته بدقة في هذا السياق؟",
+                    category: "التطبيق العملي للنموذج الاجتماعي",
+                    options: [
+                        "المواطن يعاني من قصور وعجز وإعاقة شديدة في آن واحد",
+                        "المواطن يعاني من قصور وعجز وظيفي طبي، ولكنه لم يواجه إعاقة مجتمعية في هذا الموقف",
+                        "المواطن شفي تماماً من العجز الوظيفي وأصبح من الأصحاء في هذا الموقف",
+                        "المواطن يعاني من الإعاقة المعمارية المباشرة التي قيدت استقلاليته"
+                    ],
+                    correctIndex: 1,
+                    explanation: "توفير المنحدرات والمصاعد يحيد الإعاقة ويزيلها تماماً في هذا الموقف. لكن تظل حالته الطبية (قصور) وعجزه الوظيفي عن المشي (عجز) قائمين."
+                },
+                {
+                    text: "ما هو الأساس الفلسفي والأخلاقي لاستبدال مصطلحات مثل \"العجزة والمشلولين\" بمصطلح \"الأشخاص ذوي الإعاقة\" أو \"ذوي الاحتياجات الخاصة\"؟",
+                    category: "اللغة الحقوقية وتطور المصطلحات",
+                    options: [
+                        "محاولة لتجنب العلاج الطبي والتأهيل وترك الحالات بلا رعاية صحية",
+                        "التركيز على الإنسان وهويته أولاً ككيان ذي كرامة (Person-first language) ثم ذكر احتياجه للتسهيل والتعديل",
+                        "توفير النفقات التشغيلية المخصصة للمصحات المعزولة قديماً",
+                        "تحميل الشخص مسؤولية إعاقته الطبية وتجنب إشراك المجتمع في حله"
+                    ],
+                    correctIndex: 1,
+                    explanation: "تقديم كلمة 'شخص' يرسخ إنسانيته وحقوقه الكاملة، ويجعل الإعاقة وصفاً للتفاعل البيئي وليست تعريفاً كلياً وصمة ملتصقة بكيانه وجوهره الإنساني."
+                },
+                {
+                    text: "صنف التنمر المدرسي ونظرات الشفقة والتهكم والرفض غير المبرر من أرباب العمل تجاه توظيف ذوي الإعاقة، ضمن عوائق الدمج كعوائق:",
+                    category: "تفكيك تحديات الدمج",
+                    options: [
+                        "عوائق معمارية وهندسية",
+                        "عوائق سلوكية واتجاهية نفسية",
+                        "عوائق منهجية وتربوية تخصصية",
+                        "عوائق قانونية وتشريعية سيادية"
+                    ],
+                    correctIndex: 1,
+                    explanation: "العوائق السلوكية والاتجاهية هي العقبات النفسية والمواقف السلبية التي يحملها أفراد المجتمع، وهي تفوق في خطورتها أحياناً العوائق المادية الهندسية."
+                },
+                {
+                    text: "تخصص الدساتير والبرلمانات الحديثة مقاعد لتمثيل الأشخاص ذوي الإعاقة في المجالس النيابية. ما الهدف الأساسي والتحليلي لهذا التمثيل؟",
+                    category: "المواطنة السياسية والتمكين",
+                    options: [
+                        "تقديم مكافآت معنوية مجانية للأسر لدعمهم في تربية أطفالهم ذوي الإعاقة",
+                        "ضمان تمثيلهم في صنع القوانين والتشريعات والسياسات التي تمس حياتهم بطريقة نشطة",
+                        "إعفاء الشركات الخاصة من غرامات نظام الكوتا والنسب المقررة",
+                        "توفير مناصب شرفية خالية من المسؤوليات والمهام التشريعية والسياسية"
+                    ],
+                    correctIndex: 1,
+                    explanation: "التمثيل النيابي هو تمكين سياسي حقيقي لضمان مشاركتهم الفعالة في صياغة القوانين التي تهمهم وتخص حياتهم كشريك أصيل ومواطن كامل السيادة."
+                },
+                {
+                    text: "ولد طفل يعاني من تضرر عصبي في الأذن الداخلية تسبب في فقدانه القدرة وظيفياً على الاستماع وتمييز نطق الأصوات من حوله. حدد مستوى \"العجز\" بدقة في هذه الحالة:",
+                    category: "التطبيق المفاهيمي للسمع",
+                    options: [
+                        "التضرر العصبي في الأذن الداخلية",
+                        "عدم القدرة الوظيفية على الاستماع وتمييز نطق الأصوات",
+                        "غياب مترجم لغة الإشارة والمدارس المجهزة بطريقة تيسيرية",
+                        "الشعور بالاكتئاب والانسحاب والعزلة داخل المنزل"
+                    ],
+                    correctIndex: 1,
+                    explanation: "تضرر العصب هو القصور (طبي بيولوجي). غياب المترجم هو الإعاقة (بيئي اجتماعي). أما عدم القدرة الوظيفية على الاستماع فهو العجز (مستوى وظيفي للنشاط)."
+                },
+                {
+                    text: "يطالب \"الاتجاه البيئي الاجتماعي\" بتوجيه الدعم والميزانيات بشكل رئيسي نحو:",
+                    category: "سياسات الدمج والتمكين",
+                    options: [
+                        "بناء مصحات علاجية ومستشفيات لعزل ذوي الإعاقة تماماً عن الشوارع والمدارس",
+                        "إجراء تعديلات بيئية وتشريعية وبنية تحتية ممهدة وإلغاء الحواجز لضمان الدمج الكامل للجميع",
+                        "تقديم الصدقات والهبات الفردية المادية دون الاهتمام بتوفير فرص عمل حقيقية لهم",
+                        "تدريب الفرد على القبول والاستسلام لواقعه الطبي والبيئي دون الاعتراض على العوائق"
+                    ],
+                    correctIndex: 1,
+                    explanation: "المحور الرئيسي للاتجاه البيئي الاجتماعي هو تغيير البيئة والقوانين لإزالة الحواجز المادية والاجتماعية وتيسير دمجهم في التعليم وسوق العمل بكامل الحقوق."
+                },
+                {
+                    text: "أي من الفئات التالية تندرج تحت مفهوم \"الاحتياجات النمائية\" التي تؤثر على جودة التواصل والتفاعل الاجتماعي والعاطفي مع العالم الخارجي؟",
+                    category: "التصنيف النمائي التخصصي",
+                    options: [
+                        "الإعاقة السمعية والفسيولوجية الناتجة عن تضرر طبلة الأذن",
+                        "اضطراب طيف التوحد (ASD)",
+                        "صعوبات التعلم الخاصة كعسر القراءة والكتابة",
+                        "الشلل النصفي الطولي والقصور العضلي العصبي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "اضطراب طيف التوحد (ASD) هو اضطراب عصبي ونمائي معقد يظهر في مرحلة الطفولة المبكرة ويؤثر بشكل أساسي على مهارات التفاعل والتواصل الاجتماعي والأنماط السلوكية."
+                },
+                {
+                    text: "عندما تفرض الدولة على المدارس والجامعات قبول الطلاب ذوي الإعاقة وتعديل المناهج لتناسبهم وتوفير لجان خاصة وغرف مصادر، فإنها تفعل قوانين:",
+                    category: "الدمج والتكيف التشريعي",
+                    options: [
+                        "الإعفاء الجمركي المادي والضريبي",
+                        "الدمج التعليمي الشامل والكامل",
+                        "نظام الكوتا والنسب المقررة للموظفين",
+                        "قوانين الرعاية والوصاية القانونية للأيتام"
+                    ],
+                    correctIndex: 1,
+                    explanation: "قوانين الدمج التعليمي تمنع الإقصاء والتمييز ضد الطلاب ذوي الإعاقة وتفرض إلحاقهم بمدارس التعليم العام مع توفير كافة سبل الدعم والخدمات الخاصة بنجاحهم."
+                },
+                {
+                    text: "يواجه كفيف صعوبة بالغة في استخدام هاتفه الذكي لقراءة الرسائل لأن التطبيقات لا تدعم القارئ الصوتي. وفقاً للمستوى المجتمعي، ما الذي يلغي هذه \"الإعاقة\" فوراً؟",
+                    category: "تطويع التكنولوجيا والتمكين",
+                    options: [
+                        "جراحة زرع شبكية معقدة وغير مضمونة طبياً لتلافي القصور",
+                        "برمجيات ناطقة (Screen Readers) تحول النص لصوت مسموع وتهيئة التطبيقات برمجياً",
+                        "إعفاء الشخص الكفيف من الحاجة للتواصل مع الآخرين عبر الهواتف",
+                        "تزويد الكفيف بكتيب ورقي عادي لشرح أزرار وتفاصيل الهواتف"
+                    ],
+                    correctIndex: 1,
+                    explanation: "توفير التكنولوجيا المساعدة (Screen Readers) يزيل العائق المجتمعي الرقمي، وبالتالي تتلاشى الإعاقة تماماً ويستطيع الفرد القراءة والتفاعل والوصول للمعلومة بشكل طبيعي ومستقل."
+                },
+                {
+                    text: "ما هو المعيار المعتمد لتصنيف عائق أو تحدي ما ضمن فئة \"الاحتياجات الحسية\"؟",
+                    category: "أسس تصنيف الإعاقة",
+                    options: [
+                        "ارتباطه المباشر بالجهاز الحركي الكلي كالقدمين والذراعين",
+                        "ارتباطه بفقدان أو ضعف بإحدى الحواس التي يتلقى بها الإنسان خبراته ومعلوماته كالبصر والسمع",
+                        "ارتباطه بنقص القدرات المعرفية التجريدية والعمليات الحسابية والذكاء العام",
+                        "ارتباطه بالتحكم الانفعالي والسلوك المعادي للمجتمع ونوبات الغضب الحادة"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الاحتياجات الحسية تصف الخلل أو النقص المرتبط بالحواس الأساسية (البصرية والسمعية) التي تمثل البوابات الرئيسية لاستقبال مدخلات وخبرات العالم الخارجي."
+                },
+                {
+                    text: "يهدف الإرشاد والتأهيل السيكولوجي الحديث ذو التوجه البيئي الاجتماعي في المقام الأول عند التعامل مع \"الإعاقة\" إلى:",
+                    category: "أهداف التدخل السيكولوجي",
+                    options: [
+                        "التعامل الفسيولوجي المباشر عبر العقاقير والجراحات الطبية فقط",
+                        "إلغاء الإعاقة وتفكيك عوائق البيئة الفيزيائية وسلوكيات المجتمع غير الواعية وتعديل التشريعات لصالح الدمج",
+                        "عزل الفرد في مراكز ترفيهية خاصة وتوفير أنشطة مغلقة مع ذوي الإعاقة فقط",
+                        "إلزام الأهل بإبعاد الطفل عن المدارس العادية وتدريسه في المنزل لحمايته من التنمر"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الممارسة التأهيلية الحديثة تسعى لتعديل المحيط وتوعية المجتمع وإزالة الحواف المعمارية والسلوكية لتأمين حق الدمج وحرية حركة ومشاركة ذوي الإعاقة."
+                },
+                {
+                    text: "أي من الفئات التالية يمتلك نسبة ذكاء وحواس طبيعية أو مرتفعة تماماً، ولكنه يعاني من عجز نوعي في فهم الحروف والربط بينها وتهجئة الكلمات؟",
+                    category: "صعوبات التعلم التخصصية",
+                    options: [
+                        "ذوو الإعاقة الذهنية البسيطة (القابلون للتعلم)",
+                        "ذوو اضطرابات صعوبات التعلم الخاصة (عسر القراءة - الديسليكسيا)",
+                        "الطلاب ذوو بطء التعلم العام والقصور المعرفي",
+                        "حالات التأخر الدراسي الناتج عن غياب متكرر للطلاب"
+                    ],
+                    correctIndex: 1,
+                    explanation: "صعوبات التعلم هي اضطرابات خفية تؤثر على عمليات نفسية محددة كالقراءة والتهجئة، وتظهر لدى أطفال يمتلكون قدرات ذكاء طبيعية وسليمة تامة في الحواس."
+                },
+                {
+                    text: "اعتمدت الأمم المتحدة اتفاقية حقوق الأشخاص ذوي الإعاقة (CRPD) في عام 2006. ما المبدأ الجوهري والقانوني العام الذي تقوم عليه هذه الاتفاقية؟",
+                    category: "القانون الدولي والمواطنة",
+                    options: [
+                        "كفالة التمتع الكامل والمتساوي بجميع حقوق الإنسان والحريات وتكريس كرامتهم كأعضاء فاعلين بالمجتمع",
+                        "توفير حماية رعائية وعزلهم في بيئات آمنة تماماً لمنع احتكاكهم بالأصحاء وتفادي العوائق",
+                        "صرف إعانات معيشية مجزية بشرط ألا يمارسوا أي مهنة أو نشاط اقتصادي مستقل بالدولة",
+                        "تسهيل جراحات التدخل الطبي الإجباري لتصحيح أجسادهم وتقريبها من المعيار السائد"
+                    ],
+                    correctIndex: 0,
+                    explanation: "تهدف اتفاقية CRPD 2006 لضمان وحماية الحقوق والحريات الأساسية كحقوق إنسان أصيلة غير قابلة للنقصان والتركيز على التمكين الكامل وتسهيل سبل الوصول لدمج حقيقي."
+                },
+                {
+                    text: "كيف يسهم ارتفاع المستوى الثقافي والتعليمي للمجتمع في تحسين الاتجاهات نحو الأشخاص ذوي الاحتياجات الخاصة؟",
+                    category: "المؤثرات في الاتجاهات النفسية",
+                    options: [
+                        "بتقليل معدلات الإعاقة الجينية والتشوهات العضوية للمواليد عبر الجراحات",
+                        "بتقليل الوصمة الاجتماعية والجهل بكيفية التعامل وبناء قنوات دمج ممهدة ومحترمة لهم كشركاء طبيعيين",
+                        "بإقناع العائلات بالقبول الحتمي لعزل أطفالهم لتفادي مصاريف الدمج والتأهيل التربوي",
+                        "بصياغة برامج لمدح ومبالغة في أفعالهم العادية مما يشعرهم بالخصوصية الفائقة والتميز"
+                    ],
+                    correctIndex: 1,
+                    explanation: "كلما ارتفع الوعي المعرفي والثقافي للمجتمع، كلما قلت المخاوف والخرافات المحيطة بالإعاقة، وتراجعت نظرات الشفقة والوصمة، وحلت محلها ثقافة التقبل والمشاركة والدمج القائم على الحقوق."
+                }
+            ],
+            chapter2: [
+                {
+                    text: "يشترط لتصنيف الفرد ضمن فئة \"الإعاقة العقلية\" وجود قيود جوهرية في جانبين أساسيين قبل سن 18 عاماً؛ هما الأداء الفكري و:",
+                    category: "معايير التشخيص التخصصية",
+                    options: [
+                        "القدرة والمهارة الحركية الكبرى والتحكم بالأطراف",
+                        "السلوك التكيفي (العناية بالذات والتفاعل الاجتماعي والعملي اليومي)",
+                        "المهارات اللغوية التعبيرية والنبرات الصوتية السليمة",
+                        "الاتزان الوجداني وخلو الفرد من القلق والانسحاب والتوتر"
+                    ],
+                    correctIndex: 1,
+                    explanation: "تعريف الجمعية الأمريكية للإعاقة الذهنية والنمائية (AAIDD) يفرض تلازم قيود بالأداء الفكري (IQ < 70) وقصور السلوك التكيفي (Adaptive Behavior) معاً للتشخيص."
+                },
+                {
+                    text: "طفل يبلغ من العمر 10 سنوات، تم قياس نسبة ذكائه فكانت (65)، ويستطيع العناية بنفسه بشكل مستقل والقيام ببعض الأنشطة الاجتماعية بمساعدة بسيطة. كيف يصنف تربوياً؟",
+                    category: "التصنيف التربوي للإعاقة العقلية",
+                    options: [
+                        "قابل للتدريب (إعاقة عقلية متوسطة)",
+                        "قابل للتعلم (إعاقة عقلية بسيطة)",
+                        "إعاقة عقلية شديدة وعميقة يحتاج رعاية مستمرة",
+                        "صعوبات تعلم خاصة وتأخر أكاديمي نوعي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "أصحاب الإعاقة العقلية البسيطة (IQ 50-70) يصنفون تربوياً بأنهم 'قابلون للتعلم' (Educable)؛ حيث يمكنهم الوصول لمستوى دراسي معين والعيش باستقلالية وممارسة مهن بسيطة."
+                },
+                {
+                    text: "الفرق الحاسم والمفاهيمي بين الشخص \"الأصم\" والشخص \"ضعيف السمع\" من الناحية التربوية واللغوية هو:",
+                    category: "الخصائص السمعية وتحليل الفروق",
+                    options: [
+                        "الأصم ذكاءه منخفض جداً بينما ضعيف السمع يمتلك ذكاءً فطرياً متفوقاً",
+                        "الأصم لا يستطيع معالجة المعلومات اللغوية عن طريق السمع حتى مع استخدام المعينات الطبية ويعتمد على البصر، بينما ضعيف السمع حاسة سمعه وظيفية بمساعدة السماعات",
+                        "الأصم يعتمد على لغة الشفاه فقط بينما ضعيف السمع يعتمد على مترجم لغة الإشارة الحركية",
+                        "الأصم يمتلك تأخراً دراسياً كلياً بينما ضعيف السمع يعاني من صعوبة الحساب والكتابة فقط"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الأصم (Deaf) فقدانه السمعي يزيد عن 90 ديسيبل وتواصله بصري بالكامل. أما ضعيف السمع (Hard of Hearing) ففقدانه بين 20-70 ديسيبل وحاسة سمعه تظل وظيفية بمساعدة تكنولوجية طبية."
+                },
+                {
+                    text: "ما المقصود بظاهرة \"اللفظية (Verbalism)\" التي قد تظهر لدى الشخص الكفيف في تواصله اللغوي؟",
+                    category: "الخصائص المعرفية واللغوية للبصر",
+                    options: [
+                        "القدرة العالية على تأليف الكلمات السمعية وحفظ القصائد النثرية",
+                        "استخدام كلمات وتعبيرات بصرية دون إدراك معناها الفعلي أو لمسها لمجاراة المبصرين ومسايرتهم في الحديث",
+                        "التكرار اللاإرادي للكلمات التي يسمعها كصدى صوت فوري (المرادفة للإيكولاليا)",
+                        "الحديث بنبرة صوت آلية رتيبة خالية من الانفعالات والتعبيرات الوجدانية"
+                    ],
+                    correctIndex: 1,
+                    explanation: "اللفظية (Verbalism) تعني حديث الكفيف ووصفه لمفاهيم بصرية (مثل ألوان الغيوم أو جمال السماء) دون وجود خبرة حسية حقيقية لديه بها، لمجرد التماهي والمجاراة لحديث المبصرين."
+                },
+                {
+                    text: "تعتبر \"لزمات المكفوفين (Blindisms)\" مثل هز الرأس أو فرك العين أو تأرجح الجسم حركات نمطية يفسرها التأهيل السيكولوجي على أنها ناتجة عن:",
+                    category: "الخصائص النفس حركية للبصر",
+                    options: [
+                        "تلف عصبي دماغي في مركز الحركة والاتزان بالفص الجبهي",
+                        "محاولة لتفريغ الطاقة البدنية الزائدة والتعويض الحسي المفقود لعدم وجود مثيرات بصرية كافية في البيئة",
+                        "الرغبة في لفت انتباه الآخرين لتقديم المساعدة المادية والتعاطف الرعائي",
+                        "خلل في السلوك التكيفي الاجتماعي ناتج عن العجز العقلي البسيط المتلازم"
+                    ],
+                    correctIndex: 1,
+                    explanation: "اللزمات النمطية (Blindisms) تنشأ من محاولة الفرد الكفيف تفريغ طاقته الحيوية أو لتعويض نقص الإثارة والمنبهات البصرية الخارجية التي يحرم منها جراء فقد الرؤية."
+                },
+                {
+                    text: "طفل ذكاءه وحواسه طبيعية تماماً، لكنه يعاني من فجوة كبيرة (تباعد) في تعلم مهارات القراءة والتهجئة والربط بين الحروف مقارنة بزملائه. أي الاضطرابات يعاني منها؟",
+                    category: "الاضطرابات المعرفية الخاصة",
+                    options: [
+                        "التأخر العقلي البسيط وبطء الفهم",
+                        "عسر القراءة (Dyslexia) ويندرج ضمن صعوبات التعلم الخاصة",
+                        "اضطراب نقص الانتباه وفرط الحركة والتشتت",
+                        "التأخر الدراسي المتلازم والناتج عن الإهمال الأسري"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الديسليكسيا (Dyslexia) أو عسر القراءة هي صعوبة تعلم نوعية تؤثر على الربط الصوتي بالحروف والتهجئة والقراءة بطلاقة، وتصيب أطفالاً بذكاء طبيعي أو مرتفع تماماً."
+                },
+                {
+                    text: "ما الفارق المفاهيمي والتأهيلي الدقيق بين طفل \"بطيء التعلم (Slow Learner)\" وطفل \"صعوبات التعلم الخاصة\"؟",
+                    category: "التحليل التشخيصي للفروق",
+                    options: [
+                        "بطيء التعلم ذكاءه طبيعي لكن لديه مشاكل عائلية، وصعوبات التعلم ذكاءه منخفض جداً",
+                        "بطيء التعلم ذكاءه منخفض نوعاً ما (70-85) ويعاني من انخفاض شامل بكافة المواد الدراسية، بينما طفل صعوبات التعلم ذكاءه طبيعي أو مرتفع وتأخره نوعي",
+                        "بطيء التعلم يعاني من تلف عصبي حاد، وصعوبات التعلم ناتجة عن إعاقات حسية بصرية أو سمعية",
+                        "لا يوجد فارق تشخيصي أو سيكولوجي بينهما ويخضع كلاهما لنفس غرف المصادر بالمدرسة"
+                    ],
+                    correctIndex: 1,
+                    explanation: "بطيء التعلم يعاني من تدنٍ في الذكاء العام (70-85) وتأخره دراسياً شامل ومستمر بكافة الحقول. أما صعوبات التعلم فذكاءهم طبيعي أو متفوق وتحديهم نوعي خاص (كالقرءة أو الحساب) ناتج عن خلل بالمعالجة المركزية للدماغ."
+                },
+                {
+                    text: "طفل يظهر انزعاجاً شديداً وبكاءً عند سماع أصوات المكنسة الكهربائية، ويرفض تناول الأطعمة اللزجة، ويقوم بحركات تكرارية كرفرفة اليدين مع تجنب تام للتواصل البصري. هذه المؤشرات تدل على:",
+                    category: "اضطرابات النمو والتوحد",
+                    options: [
+                        "اضطراب نقص الانتباه وفرط الحركة الحاد والاندفاعي",
+                        "اضطراب طيف التوحد (ASD) مع حساسية حسية مفرطة للمثيرات",
+                        "الاضطرابات الانفعالية والسلوكية الخارجية وظهور الغضب",
+                        "صعوبات التعلم الناتجة عن مشاكل وتشتت الإدراك السمعي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "تجنب التواصل البصري، الحركات التكرارية النمطية (Stimming) والحساسية المفرطة للمثيرات الحسية (أصوات، ملمس طعام) هي سمات أساسية مميزة لاضطراب طيف التوحد (DSM-5)."
+                },
+                {
+                    text: "يعتمد الاختصاصيون في تشخيص \"صعوبات التعلم\" بشكل حاسم على معيارين أساسيين هما معيار الاستبعاد ومعيار:",
+                    category: "المقاييس والتشخيص الأكاديمي",
+                    options: [
+                        "الدمج المكاني المعتمد",
+                        "التباعد (Discrepancy) بين الذكاء الفعلي والتحصيل الدراسي الفعلي",
+                        "الترتيبات التيسيرية المعقولة الممنوحة",
+                        "السلوك التكيفي المعترف به"
+                    ],
+                    correctIndex: 1,
+                    explanation: "معيار التباعد (Discrepancy) يقيس الفجوة بين قدرة الطفل العقلية الكامنة (نسبة ذكائه الطبيعية أو المرتفعة) وتحصيله الأكاديمي المتدني في مهارة معينة لتأكيد وجود صعوبة تعلم نوعية."
+                },
+                {
+                    text: "الاضطرابات السلوكية والانفعالية الموجهة نحو الذات والتي يصعب اكتشافها مبكراً وتظهر في صورة قلق، اكتئاب، انطواء، أو شكاوى جسدية سيكوسوماتية تسمى سلوكيات:",
+                    category: "الاضطرابات السلوكية والانفعالية",
+                    options: [
+                        "سلوكيات خارجية أو ظاهرة (Externalizing)",
+                        "سلوكيات داخلية أو وجدانية (Internalizing)",
+                        "اضطراب التحدي والاعتراض المتواصل (ODD)",
+                        "سلوكيات عدوانية تعويضية مباشرة"
+                    ],
+                    correctIndex: 1,
+                    explanation: "السلوكيات الداخلية (Internalizing) توجه للداخل نحو الذات وتتضمن القلق الشديد والانسحاب والاكتئاب، وتكتشف متأخراً لأنها لا تسبب إزعاجاً مباشراً للمحيطين مقارنة بالسلوكيات الخارجية العدوانية."
+                },
+                {
+                    text: "قد يعاني طفل مصاب بـ \"الشلل الدماغي (Cerebral Palsy)\" من صعوبة بالغة في النطق وعسر التلفظ، كيف يفسر التأهيل السيكولوجي هذه الحالة؟",
+                    category: "الخصائص العصبية والحركية",
+                    options: [
+                        "الطفل يعاني حتماً من إعاقة ذهنية وتأخر عقلي حاد يمنعه من فهم الكلام",
+                        "عسر التلفظ ناتج عن تأثر وتشنج العضلات المسؤولة عن جهاز النطق والكلام، مع سلامة القدرات العقلية وفهمه للغة في أغلب الحالات",
+                        "الطفل يرفض الكلام كآلية دفاعية انطوائية للهروب من المواقف الاجتماعية",
+                        "عسر النطق ناتج عن إعاقة سمعية تلازمت مع الشلل وحرمته من التغذية الراجعة"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الشلل الدماغي يؤثر على مراكز التحكم العضلي بالدماغ، مما قد يصيب عضلات النطق بالتصلب والتشنج مسبباً عسر التلفظ، مع بقاء القدرات العقلية والذكاء سليماً وطبيعياً لدى الغالبية العظمى."
+                },
+                {
+                    text: "منظور المفهوم التربوي للإعاقة البصرية يعتمد لتصنيف الكفيف على حقيقة:",
+                    category: "المفاهيم التربوية للبصر",
+                    options: [
+                        "ألا تزيد حدة إبصاره عن 6/60 متر في العين الأقوى بعد التصحيح بالنظارات",
+                        "فقدان القدرة التامة على القراءة والكتابة بالخط العادي والاعتماد كلياً على اللمس (برايل) وحاسة السمع",
+                        "ضيق المجال البصري لأقل من 20 درجة بغض النظر عن قوة الإبصار",
+                        "الحاجة لعدسات مكبرة وإضاءة فائقة القوة لقراءة العناوين الكبيرة المطبوعة"
+                    ],
+                    correctIndex: 1,
+                    explanation: "المفهوم التربوي يركز على طريقة القراءة والتعلم؛ فالكفيف تربوياً هو من يعجز عن القراءة بالعين ويتحول تماماً لاعتماد اللمس والسمع، بينما ضعيف البصر يستطيع القراءة البصرية بتعديلات مكبرة."
+                },
+                {
+                    text: "أي تصنيفات الشلل الحركي يصف حدوث إصابة عصبية تسببت في فقدان القدرة الحركية والتحكم في القدمين والساقين فقط مع سلامة الذراعين تماماً؟",
+                    category: "التصنيف الحركي للأطراف",
+                    options: [
+                        "الشلل الأحادي (Monoplegia)",
+                        "الشلل النصفي الطولي (Hemiplegia)",
+                        "الشلل السفلي (Paraplegia)",
+                        "الشلل الرباعي الكامل (Quadriplegia)"
+                    ],
+                    correctIndex: 2,
+                    explanation: "الشلل السفلي (Paraplegia) يصيب الساقين والقدمين والجزء السفلي من الجسد، وغالباً ما يكون ناتجاً عن تضرر وإصابة مباشرة بالحبل الشوكي في المنطقة الصدرية أو القطنية."
+                },
+                {
+                    text: "طفل لديه ارتباك مكاني وزماني، ويجد صعوبة بالغة في تمييز الفروق بين الحروف المتشابهة بصرياً مثل (ب، ت، ث) أو الأرقام المتشابهة مثل (2) و (6). هذا التحدي يعكس خللاً بـ:",
+                    category: "صعوبات التعلم والإدراك",
+                    options: [
+                        "التحصيل الأكاديمي والتحضير الصفي",
+                        "الإدراك البصري والتمييز المكاني والزماني",
+                        "السلوك التكيفي والتواصل التفاعلي الاجتماعي",
+                        "حاسة البصر والقدرة التشريحية لشبكية العين"
+                    ],
+                    correctIndex: 1,
+                    explanation: "صعوبة تمييز الأشكال المتشابهة والرموز الرياضية والحروف يرجع لخلل في مهارات 'الإدراك البصري والسمعي والمكاني' في الدماغ، وهي من المظاهر الشائعة لذوي صعوبات التعلم."
+                },
+                {
+                    text: "أطلقت الهيئات الطبية والتأهيلية المعاصرة مصطلح \"طيف\" على اضطراب التوحد للإشارة العلمية إلى:",
+                    category: "تحليل المصطلحات النمائية",
+                    options: [
+                        "أنه ينتشر بين الأطفال على شكل موجات لونية طيفية متتابعة",
+                        "التباين والاتساع الهائل في شدة الأعراض والقدرات والذكاء من حالة لأخرى، فلا يوجد طفلان يتطابقان تماماً",
+                        "ارتباطه الوثيق بوهن البصر وعجز العين عن رصد أطياف الضوء الطبيعي",
+                        "أنه يزول تدريجياً وبشكل تلقائي عند البلوغ متدرجاً كالطيف الطبيعي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "التوحد يوصف بالـ 'طيف' (Spectrum) لأنه يمتد من تحديات حادة وعدم نطق وإعاقة ذهنية مصاحبة، إلى ذكاء خارق وعبقرية بالموسيقى أو الرياضيات مع صعوبات تواصل بسيطة (كأسبرجر)."
+                }
+            ],
+            chapter3: [
+                {
+                    text: "عندما تشترك مدرسة مخصصة لذوي الاحتياجات الخاصة مع مدرسة عادية للتعليم العام في نفس المبنى الجغرافي والساحة الخارجية فقط، مع الفصل الكامل بالصفوف، فإن هذا يسمى:",
+                    category: "مستويات الدمج التربوي",
+                    options: [
+                        "دمج اجتماعي ترفيهي",
+                        "دمج مكاني (Locational Inclusion)",
+                        "دمج أكاديمي شامل وكامل",
+                        "دمج منهجي تيسيري معقول"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الدمج المكاني يعني مجاورة جغرافية واشتراك في ساحات ومبان تابعة للتعليم العام فقط، دون دمج صفي أو تدريسي مباشر للطلاب ذوي الإعاقة مع أقرانهم العاديين."
+                },
+                {
+                    text: "دمج الطلاب ذوي الاحتياجات الخاصة مع زملائهم العاديين في طابور الصباح، والرحلات الترفيهية، والأنشطة الرياضية والفنية فقط، مع بقاء فصولهم الأكاديمية منفصلة، يسمى:",
+                    category: "مستويات الدمج وتحليلها",
+                    options: [
+                        "دمج مكاني هندسي",
+                        "دمج اجتماعي (Social Inclusion)",
+                        "دمج أكاديمي جزئي صفي",
+                        "دمج حقوقي كامل وتعديلي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الدمج الاجتماعي يتيح للطلاب التفاعل وبناء الصداقات ومشاركة الخبرات الحياتية والترويحية والأنشطة اللامنهجية غير الصفية، مع بقاء التدريس الأكاديمي في صفوف تخصصية منفصلة."
+                },
+                {
+                    text: "ما هو التعريف الدقيق والعملي لمفهوم \"الدمج الأكاديمي الكامل\"؟",
+                    category: "مفاهيم الدمج والتمكين",
+                    options: [
+                        "توفير مناهج إلكترونية حصرية يدرسها الطالب بمفرده داخل بيئته المنزلية",
+                        "إلحاق الطالب ذي الإعاقة داخل نفس الصف الدراسي العادي طوال الوقت مع توفير خدمات الدعم المخصصة لنجاحه",
+                        "السماح للطالب بالحضور للمدرسة فقط لتقديم الامتحانات النهائية بنهاية الفصول",
+                        "تخصيص فصل دراسي مستقل تماماً يضم جميع فئات الإعاقة المختلفة للتدريس المشترك"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الدمج الأكاديمي (الكامل) يجلس فيه الطالب ذو الإعاقة مع زملائه العاديين في نفس الغرفة الصافية طوال اليوم الدراسي، مع تعديل المناهج والبيئة لضمان التعلم النشط وتكافؤ الفرص."
+                },
+                {
+                    text: "من المزايا النفسية الهامة للدمج التربوي بالنسبة للطلاب \"العاديين\" في المدارس الشاملة:",
+                    category: "الأثر النفس-اجتماعي للدمج",
+                    options: [
+                        "زيادة الحماية المفرطة وتقليل احتكاكهم بالعالم الخارجي",
+                        "تنمية قيم التسامح والتقبل غير المشروط للاختلاف واحترام الآخر منذ الصغر وتنمية المبادرة والمسؤولية لمساعدة الغير",
+                        "رفع معدل الذكاء الأكاديمي وقدرات الحفظ السريع للمناهج المعقدة",
+                        "إعفاءهم بالكامل من تأدية الأنشطة الرياضية والفنية الشاقة داخل الصفوف"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الدمج التربوي يربي في الأطفال العاديين النضج القيمي والأخلاقي، ويجعلهم يتقبلون الاختلاف البشري كأمر طبيعي، ويعزز لديهم حس التكافل ومساعدة الضعيف."
+                },
+                {
+                    text: "يُقصد بـ \"غرفة المصادر (Resource Room)\" في استراتيجيات الدمج المدرسي الناجح:",
+                    category: "البنية التحتية والتربية الخاصة",
+                    options: [
+                        "غرفة مخصصة لتخزين الأجهزة الرياضية والوسائل الترفيهية المغلقة",
+                        "غرفة مجهزة بالكامل يذهب إليها الطالب ذو الإعاقة لبعض الوقت لتلقي دعم تدريسي وتدعيمي نوعي يتناسب مع قدراته وسرعته المعرفية",
+                        "مكتب مخصص للأخصائي الاجتماعي لمقابلة أولياء الأمور وحل المشكلات المالية",
+                        "قاعة سينما ترفيهية لعرض برامج وثائقية عن الإعاقات العالمية وتاريخها"
+                    ],
+                    correctIndex: 1,
+                    explanation: "غرفة المصادر هي ركن تخصصي داخل مدرسة الدمج، توفر تفريداً للتعليم؛ حيث يذهب إليها الطالب لبعض الوقت لتجاوز ثغرات الفهم بمساعدة معلم التربية الخاصة المعتمد وبوسائل حية."
+                },
+                {
+                    text: "ما هو الدور السلوكي والتربوي الدقيق لـ \"معلم الظل (Shadow Teacher)\" داخل بيئة فصول الدمج الشامل؟",
+                    category: "الكوادر البشرية المساعدة",
+                    options: [
+                        "المعلم المسؤول عن مراقبة الامتحانات وتدوين درجات الغياب والحضور بالفصل",
+                        "مرافق يلتزم بمساعدة وتوجيه الطالب ذي الإعاقة سلوكياً وأكاديمياً بشكل فردي وتيسير فهمه وتفاعله مع معلم الصف الرئيسي",
+                        "أخصائي العلاج الطبيعي المسؤول عن الحركة والتمارين الحركية داخل الفناء",
+                        "معلم بديل يدرس الفصل العادي بالكامل في حال غياب معلم المادة الأساسي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "معلم الظل (Shadow Teacher) يدعم الطالب المستهدف فردياً لتيسير مشاركته وحل مشاكله السلوكية وتطويع الفهم، دون أن يعوق حركة أو أسلوب معلم الصف الأساسي."
+                },
+                {
+                    text: "وفقاً لنموذج \"كوبلر روس\" المعدل، يمر الفرد أو أسرته بمراحل نفسية متتالية عند مواجهة حقيقة الإعاقة. ما هي أولى هذه المراحل سيكولوجياً؟",
+                    category: "ديناميات التكيف والتعامل النفسي",
+                    options: [
+                        "الغضب والرفض والشعور بالظلم",
+                        "الصدمة والإنكار (\"هذا لا يمكن أن يحدث لي/لطفلي\")",
+                        "المساومة والبحث عن علاجات وحلول سحرية وسريعة",
+                        "الاكتئاب والانسحاب والحداد على فقدان الجسد السليم"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الصدمة والإنكار (Shock & Denial) هي الخط الدفاعي النفسي الأول للعقل لمواجهة الخبر الصادم وحمايته مؤقتاً من الانهيار، حيث يرفض التصديق وينكر دقة التشخيص الطبي."
+                },
+                {
+                    text: "عندما يشعر الشخص ذو الإعاقة أو والداه بالظلم العارم ويبدؤون بتوجيه لوم شديد للعالم والآخرين متسائلين باستمرار \"لماذا أنا؟ لماذا طفلي بالذات؟\"، فإنهم يمرون بمرحلة النفسية لـ:",
+                    category: "مراحل التكيف النفسي مع الأزمة",
+                    options: [
+                        "الصدمة السريرية والإنكار الحاد",
+                        "الغضب (Anger)",
+                        "المساومة الروحية والبحث الطبي",
+                        "الاكتئاب المزمن والتقبل المستسلم"
+                    ],
+                    correctIndex: 1,
+                    explanation: "مرحلة الغضب تظهر بعد زوال مفعول الإنكار وإدراك حتمية الواقع، فيتجه الألم النفسي للخارج في صورة مشاعر غضب عارمة واتهامات وإحساس بعدم العدالة."
+                },
+                {
+                    text: "كيف تتجلى مرحلة \"المساومة (Bargaining)\" في سلوك أسرة الطفل ذي الاحتياجات الخاصة؟",
+                    category: "تحليل الاستجابات النفسية للأسر",
+                    options: [
+                        "بالقبول الواقعي الهادئ للقدر والبدء في وضع خطة تيسيرية وحياتية ممتازة",
+                        "بالانتقال الدائم بين الأطباء طلباً لتغيير التشخيص وعقد وعود روحية بالشفاء والتبرعات مقابل زوال الإعاقة",
+                        "بالعزل التام للطفل في المنزل والامتناع عن التواصل والتحدث مع الجيران",
+                        "بتنظيم حملات إعلامية ومجتمعية للتوعية بحقوق ذوي الإعاقة الحركية بالدولة"
+                    ],
+                    correctIndex: 1,
+                    explanation: "المساومة هي محاولة نفسية للبحث عن مخرج مؤقت أو حل سحري ('ماذا لو سافرنا؟ سأقوم بفعل كذا مقابل شفائه')، في محاولة لإرجاء مواجهة حقيقة وثبات حالة الإعاقة."
+                },
+                {
+                    text: "الوصول بالدمج المدرسي لمستوى النجاح الفعلي وتجنب كونه مجرد \"إجراء تسكين وتواجد جسدي\" للطفل داخل الفصل، يستلزم بالضرورة الحتمية:",
+                    category: "محددات النجاح بالتربية الخاصة",
+                    options: [
+                        "فرض رسوم وتكاليف باهظة على أولياء الأمور لتغطية التكاليف الإدارية",
+                        "تكييف المناهج، تهيئة الإتاحة المعمارية الهندسية، تدريب الطاقم التدريسي، وتهيئة الأقران نفسياً واجتماعياً للتقبل",
+                        "إلزام المعلم بإنهاء المنهج الدراسي العادي بنفس السرعة دون مراعاة الطالب",
+                        "عزل الطالب ذي الإعاقة في طاولة منفصلة بنهاية الصف الدراسي لمنع تشتيت زملائه"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الدمج الناجح هو عملية شاملة ومخططة تطلب إعادة صياغة البيئة (مادية، تربوية، سلوكية) وتدريب الكوادر وتهيئة الأذهان لتقبل الاختلاف واستيعابه بكفاءة."
+                },
+                {
+                    text: "أي من العوامل التالية يمثل المحرك الأساسي والأهم لتعجيل التكيف النفسي والتصالح الإيجابي للشخص مع إعاقته الطارئة (الناتجة عن حادث)؟",
+                    category: "محددات التكيف الذاتي والبيئي",
+                    options: [
+                        "الاستسلام للحداد الطويل وتجنب الخروج للأماكن العامة تماماً",
+                        "المساندة الاجتماعية القوية والدافئة من الأسرة والمحيطين، والتمتع بالمرونة النفسية الذاتية (Resilience)",
+                        "الاعتماد الاقتصادي الكامل على المعاشات والإعانات دون ممارسة أي نشاط مهني",
+                        "صعوبة ووعورة الطرق والمباني التي تفرض عليه البقاء بالمنزل"
+                    ],
+                    correctIndex: 1,
+                    explanation: "المساندة الأسرية والاجتماعية والتفهم الوجداني يسرعان من تدرج الفرد بمراحل الصدمة والحداد، وبناء مرونة نفسية تعيد له الثقة بقدرته على ممارسة الحياة بأدوار جديدة."
+                },
+                {
+                    text: "ما هو التعريف والمنظور العلمي السليم لمفهوم \"التكيف النفسي الناجح\" لذوي الاحتياجات الخاصة؟",
+                    category: "التكيف والصحة النفسية",
+                    options: [
+                        "الشفاء التام والكامل من التلف العصبي البيولوجي والخلل العضوي",
+                        "التصالح الذكي وقبول الإعاقة والتعايش الإيجابي معها مع تثمين نقاط القوة والقدرات والسعي الدائم للاستقلالية",
+                        "تغيير الاسم والمظهر الجسدي بالكامل لإخفاء الإعاقة عن أعين الغرباء",
+                        "الاعتمادية الكاملة والاستسلام التام لقرارات وتوجيهات الآخرين"
+                    ],
+                    correctIndex: 1,
+                    explanation: "التكيف النفسي ليس استسلاماً بل تصالح ذكي وواقعي، يدرك فيه الشخص حدوده البيولوجية والوظيفية، ويستغل طاقاته وقدراته الكامنة بكرامة وسعي دائم للمشاركة والاستقلال."
+                },
+                {
+                    text: "من التحديات \"المنهجية\" الكبرى التي تواجه الدمج التربوي في مدارس التعليم العام:",
+                    category: "تحديات الدمج المدرسي",
+                    options: [
+                        "ارتفاع تكلفة الكتب البصرية واللوحات الترفيهية الملونة بالصف",
+                        "تطويع وتعديل وتكييف المقررات الأكاديمية لتلائم ذكاء وقدرات الطالب ذي الإعاقة دون المساس بجوهر المادة العلمية",
+                        "زيادة فترات الاستراحة البدنية والأنشطة اللامنهجية في الطابور",
+                        "صعوبة رصد الغياب والحضور للطلاب بالوسائل التقليدية"
+                    ],
+                    correctIndex: 1,
+                    explanation: "التحدي المنهجي الأبرز هو تحقيق التوازن والترتيبات التيسيرية المعقولة في طريقة عرض المنهج وتقييمه، بما يناسب قدرات الطالب (سمعي، كفيف، ذهني بسيط) دون إفراغ المنهج من قيمته ومحتواه المعرفي."
+                },
+                {
+                    text: "عندما يمانع بعض أولياء أمور الطلاب العاديين وجود طفل ذي إعاقة حركية أو صعوبة تعلم مع أبنائهم في نفس الفصل خوفاً على سرعة المنهج، فإن هذا الموقف يمثل عقبة:",
+                    category: "تحليل العقبات السلوكية والاجتماعية",
+                    options: [
+                        "عقبة هندسية معمارية في تصميم المدارس",
+                        "عقبة اتجاهية وسلوكية نفسية ناتجة عن ضعف الوعي المجتمعي بالفلسفة الحقوقية",
+                        "عقبة تشريعية صادرة عن وزارة التربية والتعليم",
+                        "عقبة فسيولوجية ومرضية ناتجة عن تضرر عصب الأطراف"
+                    ],
+                    correctIndex: 1,
+                    explanation: "هذا السلوك ناتج عن اتجاهات سلبية مسبقة ومخاوف غير علمية، تعكس حاجة المدرسة لممارسة توعية مكثفة للأهالي لترسيخ الفهم الحقوقي وفوائد الدمج الاجتماعية للجميع."
+                },
+                {
+                    text: "تتوج مرحلة \"التقبل والتكيف\" (الخطوة الأخيرة بنموذج كوبلر روس) سلوك ونفسية الفرد بـ:",
+                    category: "التصالح النفسي المتقدم",
+                    options: [
+                        "الانكفاء على الماضي والحداد الطويل وتوقع الفشل الحتمي",
+                        "استعادة مفهوم الذات والبدء الفعلي في وضع أهداف وخطط عملية واكتشاف البدائل المعوضة والتركيز على نقاط القوة",
+                        "إهمال برامج التأهيل الجسدي والعلاج الطبيعي لليأس المطلق من النتيجة",
+                        "التبعية التامة للأسرة وانتظار الصدقات وشفقة الآخرين لتيسير شؤونه"
+                    ],
+                    correctIndex: 1,
+                    explanation: "التقبل يعني توقف التساؤل والإنكار والتحسر والبدء الفعلي في بناء الحاضر ('لدي قدم كرسية، وسأكون أفضل مبرمج في المنطقة')، وبدء استخدام القدرات التعويضية بمرونة وشغف."
+                }
+            ],
+            chapter4: [
+                {
+                    text: "ما المقصود بمفهوم \"صورة الجسم (Body Image)\" من الناحية السيكولوجية العميقة لدى ذوي الاحتياجات الخاصة؟",
+                    category: "البناء النفسي وصورة الذات",
+                    options: [
+                        "الشكل العضوي والواقعي الحقيقي للجسد كما يرصده الطبيب جراحياً",
+                        "التمثل النفسي والمخطط العقلي الذي يضعه الفرد لجسده، وكيف يشعر تجاهه وكيف يتوقع رؤية ونظرة الآخرين له",
+                        "برامج تجميلية خارجية لترميم الأطراف الصناعية وتعديل المظهر الخارجي",
+                        "الذاكرة الحركية والتحكم العضلي العصبي بالقدمين واليدين"
+                    ],
+                    correctIndex: 1,
+                    explanation: "صورة الجسم هي تكوين عقلي ونفسي ('كيف أرى بيتي الجسدي؟')، وليست الشكل المادي الفعلي. التشوهات أو العجز يقودان لمعركة وصراع لتشكل هذه الصورة النفسية وتطوير القبول."
+                },
+                {
+                    text: "عندما يتجنب شاب لديه بتر في الساق النظر في المرايا ويرفض الخروج خوفاً من نظرات الشفقة والتعليقات من المارة، فإن أزمة صورة الجسم تظهر لديه في البعد:",
+                    category: "أبعاد صورة الجسم وتفكيكها",
+                    options: [
+                        "البعد البيولوجي والدوائي فقط",
+                        "البعد المعرفي والوجداني والسلوكي (مثل تجنب الخروج والمرايا خوفاً من الرفض)",
+                        "البعد التناسقي البصري والسريري للقدم المتبقية",
+                        "البعد الحركي اللامنهجي والرياضي في النادي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "صورة الجسم تتكون من بعد معرفي (معتقدات سلبية عن جسدي كعدو)، ووجداني (خجل وغضب)، وسلوكي (تجنب الخروج والمرايا والانسحاب الاجتماعي من المواقف)."
+                },
+                {
+                    text: "تُعرف \"وصمة العار التبعية (Courtesy Stigma)\" في سياق سيكولوجية الإعاقة بأنها:",
+                    category: "سيكولوجية الوصمة والبيئة",
+                    options: [
+                        "الوصمة الناتجة عن تقديم هدايا عينية وأموال بدافع الشفقة المبالغ بها",
+                        "الوصمة الاجتماعية التي تمتد لتطال أفراد الأسرة (الوالدين أو الإخوة) فيشعرون بالخجل أو الحرج من إظهار طفلهم ذي الإعاقة",
+                        "توجيه تهم جنائية وإساءات معنوية مباشرة للشخص المعاق في وسائل الإعلام",
+                        "وصم الفرد لنفسه وتبنيه للأفكار السلبية وتآكل تقديره الذاتي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "وصمة المجاملة أو التبعية (Courtesy Stigma) هي الوصمة التي تنتقل بالعدوى الاجتماعية لعائلة الشخص المعاق، فتجعل الأهل يخجلون من نظرات المحيطين ويقيدون خروج الطفل وعلاجه."
+                },
+                {
+                    text: "ما هو الخطر السيكولوجي الأكبر لـ \"الوصمة الداخلية الذاتية (Self-Stigmatization)\" على الفرد ذي الاحتياجات الخاصة؟",
+                    category: "الوصمة الذاتية والتقدير",
+                    options: [
+                        "تسببها في تلف عضوي إضافي وتراجع الوظائف الفسيولوجية للجسم",
+                        "تبني الفرد داخلياً لأحكام المجتمع وتصديقها، ليعتقد حقيقة أنه 'عاجز، نكرة، غير كفء ولا يستحق الحب'",
+                        "حرمانه الفوري من المعاشات والامتيازات القانونية المقررة بالدولة",
+                        "إجباره على استخدام الكراسي المتحركة التقليدية بدلاً من الكراسي الكهربائية"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الوصمة الداخلية هي تحول الفرد من ضحية لعوائق خارجية إلى ممارس للجلد والوصم ضد نفسه، مما يدمر تقديره لذاته ويؤدي للعجز والاستسلام التام وشل قدراته الكامنة."
+                },
+                {
+                    text: "عندما نقوم بالمبالغة المفرطة في مدح طفل ذي إعاقة لقيامه بفعل بسيط وعادي جداً (كشرب الماء بمفرده) واصفين إياه بـ \"البطل الخارق والمكافح\"، فإن هذا السلوك يسمى سيكولوجياً بـ:",
+                    category: "الوصمة المقنعة والشفقة",
+                    options: [
+                        "الترتيبات التيسيرية الفائقة المعقولة",
+                        "الوصمة الإيجابية المقنعة (شفقة المدح السلبي)",
+                        "التعزيز الإيجابي الفوري والتشجيع التربوي الشامل",
+                        "النمذجة وتوليف القدوات في التربية الخاصة"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الوصمة الإيجابية المقنعة (شفقة المدح) تذكر الشخص باستمرار بأنه غير طبيعي ومختلف بشكل منفصل، وتنم عن نظرة شفقة دفينة تحت غطاء الثناء الزائد والمبالغة بالأفعال الاعتيادية للبشر."
+                },
+                {
+                    text: "ما هي حالة \"العجز المتعلم (Learned Helplessness)\" سيكولوجياً لدى الفرد ذي الاحتياجات الخاصة؟",
+                    category: "منظومة الدافعية والعجز",
+                    options: [
+                        "خلل وظيفي جسدي كامل يمنع الأطراف من الاستجابة للإشارات الدماغية والوقوف",
+                        "حالة استسلام وتوقف كامل عن المحاولة تنشأ لاعتقاد راسخ بأن أفعاله وسلوكه لا تؤدي لنتائج مفيدة نتيجة إخفاقات متكررة أو حماية مفرطة",
+                        "الرغبة في التفوق الأكاديمي والرياضي الملح لتعويض النقص الحركي بأفعال مدهشة",
+                        "صعوبة نطق وفهم الرموز الاجتماعية المعقدة والقصص التواصلية اليومية"
+                    ],
+                    correctIndex: 1,
+                    explanation: "العجز المتعلم هو مأزق معرفي وسلوكي ('عجزت نفسياً')؛ ينشأ بسبب تجارب الفشل المتراكمة أو 'الحماية المفرطة والدلال المفسد' من الأهل الذين يقومون بكل شيء نيابة عنه، فيتوقف دماغه عن محاولة التعلم والنشاط الاستقلالي."
+                },
+                {
+                    text: "يرتكز \"الثالوث المعرفي للعجز المتعلم\" لدى سيلجمان لتفسير الفشل والاستسلام على ثلاثة مفاهيم أساسية؛ هي الشخصنة، والتعميم، و:",
+                    category: "نماذج التفسير المعرفي للعجز",
+                    options: [
+                        "السرية والخصوصية المفرطة",
+                        "الديمومة (Permanence) والاعتقاد بأن الواقع السلبي لن يتغير أبداً",
+                        "الترتيبات التيسيرية غير المعقولة بالصف",
+                        "توقع الرفض والمقاومة الخارجية السلوكية"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الثالوث المعرفي يتضمن: الشخصنة (لوم الذات المطلق: أنا عديم القيمة)، التعميم (الفشل بمهارة يعني الفشل بكل الحياة)، والديمومة (اعتقاد ثبات السوء وعجز التطور للأبد)."
+                },
+                {
+                    text: "قصة المتسلق الأمريكي \"إريك واينماير\" الذي فقد بصره في سن الـ 13، وتمكن من تسلق قمة إيفرست والقمم السبع العالمية، تجسد بوضوح في علم النفس الإرشادي مفهوم:",
+                    category: "النماذج الملهمة والتعويض النفسي",
+                    options: [
+                        "الوصمة الإيجابية المفرطة والمحفزة عائلياً",
+                        "القدرات والتعويض النفسي لكسر سقف التوقعات واكتشاف الذات بالبدائل السمعية والحركية",
+                        "الحداد الجسدي الطويل والانسحاب الاختياري لتهدئة المخاوف",
+                        "التحول الطبي السريري والتخلص من القصور البصري جراحياً"
+                    ],
+                    correctIndex: 1,
+                    explanation: "إريك يجسد القدرات والآليات التعويضية النفسية والجسدية الفائقة بكسر السقف المتوقع للكفيف، وتأكيد أن استقلال الكفيف واستخدامه للحواس البديلة (السمع، الاتزان) يمحو أثر الإعاقة تماماً."
+                },
+                {
+                    text: "كيف استطاع الكفيف إريك واينماير كسر تحدي الإعاقة البصرية والملاحة والوصول لأعلى قمم الجبال الجليدية الصعبة؟",
+                    category: "التطبيقات والآليات التعويضية",
+                    options: [
+                        "عن طريق إجراء جراحة سريرية مؤقتة ساعدته على استرجاع البصر في الجبال فقط",
+                        "بالاعتماد على حاسة السمع لتمييز ارتطام الفأس بالجليد والاعتماد على اتوازن جسده وثقته بفريقه واستخدام تكنولوجيا الملاحة المسموعة",
+                        "بالاستسلام التام لمساعدة ومرافقة فريق الإنقاذ الذي قام بحمله وصعود الجبل نيابة عنه بالكامل",
+                        "عن طريق ممارسة الإرشاد بالواقع والسيكودراما التمثيلية قبل التسلق بأسابيع طويلة"
+                    ],
+                    correctIndex: 1,
+                    explanation: "نجاح إريك ارتكز على استغلال حواسه البديلة ببراعة، التوازن العضلي، استخدام التكنولوجيا المساعدة للملاحة، وقبل كل شيء 'سيكولوجية التحدي' والدعم الجماعي الإيجابي بعيداً عن الشفقة."
+                },
+                {
+                    text: "ولدت المعجزة الإنسانية \"هيلين كيلر\" طفلة طبيعية تماماً، ولكنها أصيبت بحمى شديدة بالطفولة أفقدتها حواس السمع والبصر معاً. تحولت طفولتها المبكرة لعدوانية وصراخ وتحطيم بسبب:",
+                    category: "التحليل النفسي للإعاقة المزدوجة",
+                    options: [
+                        "تلف دماغي عصبي في مراكز السلوك والاتزان الانفعالي ناتج عن الحمى مباشرة",
+                        "العزلة المطلقة والإحباط العارم لغياب أي وسيلة للتواصل وإيصال مشاعرها واحتياجاتها للمحيطين بها",
+                        "التدليل الزائد الذي تسبب في تشكل العجز المتعلم والاستسلام السلوكي",
+                        "رفض معلمتها آن سوليفان دمجها ومساعدتها في بدايات الأزمة"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الحرمان الحسي المزدوج (الصمم والعمى) حبس هيلين في ظلام وصمت تامين؛ غياب وسيلة التواصل جعلها عاجزة عن التعبير عما تشعر به، فكان الصراخ والعدوان وسيلة وحيدة وقاسية للاحتجاج والمطالبة بالمساعدة."
+                },
+                {
+                    text: "نقطة التحول المعرفية والتاريخية الكبرى في حياة هيلين كيلر على يد المعلمة الصبورة \"آن سوليفان\" تجلت في إدراك هيلين لكلمة:",
+                    category: "تطور التواصل واللغة اللمسية",
+                    options: [
+                        "الخبز (Bread) عبر تقديمه كتعزيز غذائي يومي",
+                        "الماء (Water) برسم حروفها لمسياً بكفها واليد الأخرى تحت صنبور الماء البارد والمنسكب",
+                        "الحرية (Freedom) كقيمة مجردة لشرح التكيف والتمكين النفسي",
+                        "العصا (Cane) كأداة حيوية للحركة والاستقلالية بالأماكن المفتوحة"
+                    ],
+                    correctIndex: 1,
+                    explanation: "عندما لامس الماء البارد يد هيلين وقامت آن بتهجئة W-A-T-E-R على كفها الأخرى، حدث الانفجار المعرفي في عقلها؛ أدركت أن هذا الإحساس البارد المنسكب له 'اسم' ورمز ولغة، فانفتح أمامها باب المعرفة والعالم."
+                },
+                {
+                    text: "ما الدرس السيكولوجي الأهم المستفاد من نجاح هيلين كيلر في إتقان اللغات ونيل البكالوريوس بمرتبة الشرف والعلوم السياسية بالجامعة رغم فقد السمع والبصر؟",
+                    category: "الدروس المستفادة والتحليل السيكولوجي",
+                    options: [
+                        "أن جراحات الأعصاب هي الحل الأساسي لكافة أنواع الحرمان الحسي والإعاقات الذهنية",
+                        "أن العقل والروح هما الحاسة والنافذة الحقيقية للمعرفة، وأن غياب السمع والبصر لا يعني غياب الذكاء متى ما توفرت الإرادة والمعلم المبدع",
+                        "أهمية عزل الطلاب ذوي الإعاقات المزدوجة في مدارس حصرية لتفادي ضغط المناهج العادية",
+                        "أن النجاح الأكاديمي يتطلب بالضرورة استخدام فنيات السيكودراما واللعب لجميع الفئات العمرية"
+                    ],
+                    correctIndex: 1,
+                    explanation: "أثبتت هيلين كيلر للعالم أن الإرادة والعقل يتجاوزان كافة عوائق الجسد، وأن تكييف التواصل وتوفير الدعم الحقيقي الدافئ من شأنه تحويل العجز المطلق لتفوق وعبقرية عالمية ملهمة."
+                },
+                {
+                    text: "كيف يساهم المرشد النفسي تخصصياً في علاج وتفكيك حالة \"العجز المتعلم\" لدى الطالب ذي الاحتياجات الخاصة؟",
+                    category: "إستراتيجيات العلاج الإرشادي",
+                    options: [
+                        "بتزويده بجرعات مكثفة من أدوية تنشيط الذاكرة لرفع معدل ذكائه وصورته المادية",
+                        "بتجزئة الأهداف الكبرى لخطوات بالغة الصغر تضمن نجاحات متتالية، وتدريبه على إعادة الإسناد (الفشل ناتج عن نقص التدريب وليس الغباء)، ووقف الحماية المفرطة",
+                        "بمساعدته على تجنب مواجهة العوائق وطلب الدعم المادي من الجمعيات الرعائية الخيرية",
+                        "باستخدام فنيات السيكودراما لتمثيل دور الشخص العاجز لمواجهة واستسلام الطفل للأمر الواقع"
+                    ],
+                    correctIndex: 1,
+                    explanation: "تفكيك العجز المتعلم يتطلب كسر جدار اليأس بصناعة 'خبرات نجاح متتالية وصغيرة جداً' تعيد للدماغ ثقته بذاته وقدرته على السيطرة، مع تعديل التفسير المعرفي لخبرات الإخفاق السابقة."
+                },
+                {
+                    text: "ما المقصود بمقاومة وصمة الإعاقة المجتمعية عبر فنية \"إعادة الهوية (Re-labeling)\" التي يقودها المرشد النفسي؟",
+                    category: "مقاومة الوصمة والتمكين",
+                    options: [
+                        "تغيير شهادة الميلاد الطبية والملفات الرسمية لتسجيل إعاقات مغايرة وأقل حدة",
+                        "تدريب الفرد على تعريف نفسه وقيمته بمهاراته وقدراته الكامنة (مثال: 'أنا مبرمج، أنا فنان') بدلاً من تعريف نفسه بإعاقته الطبية فقط ('أنا عاجز')",
+                        "إصدار لافتات وبطاقات هوية مطبوعة تفرض احترام الشخص ذي الإعاقة بجميع المباني",
+                        "مواجهة الآخرين بالعدوان اللفظي والجسدي للتعبير عن رفض نظرات الازدراء والتهميش"
+                    ],
+                    correctIndex: 1,
+                    explanation: "إعادة الهوية (Re-labeling) هي إستراتيجية تمكين قوية تنقل الفرد من تعريف نفسه بـ 'نواقص جسده وعجزه الفسيولوجي' إلى تعريفه بـ 'قدراته ومواهبه وأعماله النشطة'، مما يحقق قوة لتقدير الذات."
+                },
+                {
+                    text: "لماذا توصف الشفقة المبالغ بها والاهتمام الزائد لدرجة عزل الطفل ذي الاحتياجات عن تجربة التعثر والمحاولة في علم النفس بأنها \"دلال مفسد\" يعوق التكيف النفسي؟",
+                    category: "تطوير الاستقلالية وبناء الذات",
+                    options: [
+                        "لأنها تقلل من حجم المساعدات المالية التي قد تقدمها المؤسسات الأهلية للأسرة",
+                        "لأنها تحرم الطفل من اختبار قدراته وحل المشكلات البسيطة بمفرده، مكرسة بداخله العجز والاعتمادية التامة وتوقع الرفض والمخاوف",
+                        "لأنها تمنع الأطباء من متابعة التقييم الطبي الفسيولوجي المباشر للقصور الحركي",
+                        "لأنها تسرع من وتيرة وصوله لمراحل التكيف والتقبل النهائي وفق نموذج كوبلر روس"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الحماية المفرطة هي وجه آخر للوصمة وافتراض العجز الكلي. لولا المحاولة والخطأ والتعثر الجسدي لما بنى الطفل استقلالاً وتكيفاً واقعياً، فالحماية المطلقة تحبسه في سجن الاتكالية للأبد."
+                }
+            ],
+            chapter5: [
+                {
+                    text: "ما هو التعريف والمنظور التخصصي لمفهوم \"التوليف الإرشادي (Eclectic Approach)\" في إرشاد وتأهيل ذوي الاحتياجات الخاصة؟",
+                    category: "الفلسفة والمنحى الإرشادي",
+                    options: [
+                        "الالتزام الحرفي بنظرية نفسية علاجية واحدة كالسلوكية وتطبيقها لجميع الحالات دون تغيير",
+                        "الانتقاء الذكي والدمج المنسجم لعدة فنيات وأدوات من مدارس علاجية متعددة وتطويعها لملائمة حالة المسترشد الفريدة واحتياجاته المعقدة",
+                        "الخلط العشوائي والتجريب التلقائي لكافة الفنيات بالجلسة الواحدة لسرعة إنهاء التشخيص",
+                        "التركيز على إرشاد وتدريب الفرد دون التدخل بإرشاد الأسرة أو تعديل وعي المجتمع والزملاء"
+                    ],
+                    correctIndex: 1,
+                    explanation: "التوليف الإرشادي (الانتقائي المتكامل) هو أرقى مراحل النضج والتدخل المرن للمرشد؛ يدرك فيه تعقد الحالة ويتفادى الجمود النظري، فيستعمل فنية سلوكية للغضب ومعرفية لتصحيح التقدير الذاتي في خطة منسجمة."
+                },
+                {
+                    text: "أي من الفنيات الإرشادية التالية تعتبر \"اللغة الطبيعية والوسيلة المثالية\" للأطفال ذوي الاحتياجات للتعبير غير اللفظي عن صراعاتهم ومخاوفهم وإسقاطها بأمان؟",
+                    category: "فنيات التدخل الإرشادي",
+                    options: [
+                        "العلاج السلوكي المعرفي (CBT) التجريدي",
+                        "الإرشاد باللعب (Play Therapy)",
+                        "الإرشاد بالواقع وتحديد خطط الحياة الحالية",
+                        "التمثيل المسرحي والسيكودراما للراشدين بالجامعات"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الإرشاد باللعب يعد اللغة الطبيعية وعالم الطفل التعبيري، ويفيد بقوة الأطفال الصغار وغير الناطقين كأطفال التوحد والاضطرابات السلوكية لإسقاط مخاوفهم وصراعاتهم في بيئة خالية من الضغط اللفظي المعقد."
+                },
+                {
+                    text: "فنية إرشادية ترتكز على فلسفة ومبدأ \"هنا والآن\"، وتعد بالغة الفاعلية للأفراد الذين تعرضوا لإعاقة مكتسبة حديثاً نتيجة حوادث لتوجيه انتباههم للإمكانات المتاحة وتجاوز التحسر على الماضي:",
+                    category: "الاستجابة الإرشادية للأزمات",
+                    options: [
+                        "الإرشاد باللعب وإسقاط المخاوف الداخلية",
+                        "العلاج المعرفي السلوكي وإعادة الهيكلة التجريدية",
+                        "الإرشاد بالواقع (Reality Therapy)",
+                        "التمثيل السيكودرامي للخطوات التاريخية"
+                    ],
+                    correctIndex: 2,
+                    explanation: "الإرشاد بالواقع (Reality Therapy) يركز على الحاضر ('هنا والآن') والخطوات الملموسة والمسؤولية الشخصية لتحسين جودة الحياة بما هو متاح حالياً، متجنباً الغرق بالماضي المفقود والتحسر المعيق للتقدم."
+                },
+                {
+                    text: "تعتمد فنية \"السيكودراما (Psychodrama)\" أو التمثيل المسرحي في جلسات الإرشاد الجماعي لذوي الإعاقة الذهنية البسيطة أو فئة الصم على مبدأ:",
+                    category: "فنيات التدخل والإرشاد الجماعي",
+                    options: [
+                        "مشاهدة مسرحيات كوميدية لتعديل الحالة المزاجية وتخفيف مستويات التوتر الأكاديمي",
+                        "استخدام التمثيل كأداة للتفريغ الانفعالي والتدريب العملي المسبق على كيفية مواجهة مواقف واقعية (كالتنمر أو طلب مساعدة) في بيئة حرة محمية",
+                        "حفظ نصوص أدبية وفلسفية طويلة لتنشيط مراكز الذاكرة قصيرة المدى بالدماغ",
+                        "إجبار الطالب على الغناء أمام جمهور كبير لكسر حاجز الخوف الاجتماعي والانسحاب"
+                    ],
+                    correctIndex: 1,
+                    explanation: "السيكودراما تتيح للفرد اختبار وتجريب السلوك الاجتماعي المتوقع ('البروفة الاجتماعية') ككيفية التصرف بالمواقف الصعبة، مما يمنحه مهارة عملية مباشرة وثقة هائلة عند نزوله للواقع الخارجي الفعلي."
+                },
+                {
+                    text: "ما هي المقابلة والمعايير الأولى والحاسمة للمرشد النفسي لاختيار فنية إرشادية محددة دون غيرها للتدخل مع ذوي الاحتياجات الخاصة؟",
+                    category: "قوائم الفحص الفني للمرشد",
+                    options: [
+                        "الارتياح والسهولة الشخصية للمرشد في تطبيق هذه الفنية وتوافر وقت كاف بالفصل",
+                        "طبيعة ونوع الإعاقة، المستوى المعرفي والقدرة العقلية للفرد، ومرحلته النمائية والقدرة على التواصل ومراعاة الثقافة الأسرية",
+                        "الميزانية والمساعدات المالية المتوفرة للمدرسة والصف التربوي التخصصي",
+                        "التقييم الجراحي والسريري للقصور الجسدي الحركي المكتشف من الطبيب المعالج"
+                    ],
+                    correctIndex: 1,
+                    explanation: "اختيار الفنية عملية فنية معقدة تخضع لمعايير صارمة؛ فلا يمكن استخدام فنيات معرفية تجريدية كـ CBT مع طفل ذي إعاقة عقلية شديدة، ولا فنيات صورية مع كفيف، بل تواءم الفنية لتناسب نوافذ استقباله وتواصله وعمره."
+                },
+                {
+                    text: "لماذا يفضل استخدام العلاج السلوكي المعرفي (CBT) بكفاءة مع المراهقين من ذوي الإعاقة الحركية والحسية دون فئات الإعاقة الذهنية الحادة؟",
+                    category: "مواءمة الفنيات والذكاء",
+                    options: [
+                        "لأنه يتطلب تكاليف تأهيل حركي وأدوات مساعدة وأجهزة كهربائية باهظة وموجهة بالمنزل",
+                        "لأن CBT يتطلب مستوى عالياً من الوعي والقدرة المعرفية على رصد ومحاكمة الأفكار السلبية الهدامة واستبدالها بواقعية، وهو ما يفتقده ذوو الإعاقة الذهنية الحادة",
+                        "لأنه يركز حصرياً على الألعاب الحركية الخفيفة ومحاكاة الرياضات البدنية الترفيهية بالفناء",
+                        "لأنه يتطلب عزل الطالب تماماً عن الأسرة لمنع تدخلهم ببرامج تعديل التفكير والسلوك"
+                    ],
+                    correctIndex: 1,
+                    explanation: "يرتكز العلاج المعرفي السلوكي (CBT) على تفكيك معتقدات الفرد وأفكاره السلبية وتعديلها (إعادة البناء المعرفي)، وهي عمليات عقلية عليا تتطلب نضجاً ومستوى ذكاء طبيعياً لا يتوافر في حالات الإعاقة الذهنية الحادة."
+                },
+                {
+                    text: "لضمان حماية \"التوليف الإرشادي (Eclectic Approach)\" من السقوط في الخلط العشوائي والفوضى المهنية غير المنظمة، يجب على المرشد النفسي الالتزام بـ:",
+                    category: "قواعد التوليف الإرشادي الناجح",
+                    options: [
+                        "استخدام نظرية سلوكية وفنيات عقابية صارمة مع القبول غير المشروط في نفس الوقت",
+                        "التمكن العلمي العميق من النظريات المقتبس منها، وجعل احتياج الفرد الواقعي أولاً، وضمان تناغم واتساق الفنيات، مع التقييم المستمر للنتائج",
+                        "تطبيق نفس توليفة الفنيات لجميع الحالات المتشابهة بالإعاقة دون تغيير بالخطة الإرشادية",
+                        "إلغاء جلسات إرشاد الأسرة والتركيز الحصري والمطلق على الفرد لتقليل الوقت والجهد المهدور"
+                    ],
+                    correctIndex: 1,
+                    explanation: "المنحى الانتقائي (التوليف) المبدع يتطلب علماً راسخاً لدمج الأدوات بوعي ('ماذا يخدم المسترشد الآن؟')، وصيانة التناغم والانسجام المهني دون تناقض للفنيات، وقياس تحسن جودة معيشته باستمرار."
+                },
+                {
+                    text: "أكبر تحدٍ يواجه الإرشاد النفسي والتأهيل المباشر لذوي الإعاقة السمعية (فئة الصم) بالبيئة الإرشادية والتربوية يكمن في:",
+                    category: "تحديات الممارسة الإرشادية للسمع",
+                    options: [
+                        "تشتت انتباههم وصعوبة تذكرهم للمعلومات الحسابية البسيطة والعمليات الهندسية",
+                        "أزمة التواصل وغياب الكوادر الإرشادية النفسية المتقنة للغة الإشارة لتأمين حوار تفاعلي سري مباشر ومثمر",
+                        "رفضهم المطلق للمشاركة الاجتماعية وميلهم التلقائي للعدوان الجسدي العنيف والضرب",
+                        "حاجتهم المستمرة لعدسات مكبرة وإضاءة فائقة داخل غرف الإرشاد النفسي المدرسي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "أزمة الصمم بالأساس لغوية تواصلية. غياب مرشدين نفسيين مؤهلين يتقنون لغة الإشارة يحرم الكفيف والصم من حوار إرشادي ذي كفاءة وجسر تعبيري دافئ يتسم بالسرية التامة."
+                },
+                {
+                    text: "عند إرشاد أسرة الطفل المصاب بـ \"اضطراب طيف التوحد (ASD)\"، تركز الأولويات والممارسات السيكولوجية للمرشد بشكل رئيسي وعاجل على:",
+                    category: "الإرشاد والتكامل الأسري للتوحد",
+                    options: [
+                        "معاقبة الطفل وتدريب الأهل على فنيات السيكودراما المسرحية لتعديل سلوكيات الرفرفة الحركية",
+                        "التعامل مع الاحتراق النفسي (Burnout) للوالدين وتدريبهم على فهم الرسائل السلوكية غير اللفظية لشهية وتوجيه الطفل",
+                        "إقناع الأسرة بالتنازل عن فكرة الدمج المدرسي الشامل وإلحاقه بمؤسسات رعائية تامة",
+                        "صرف إعانات معيشية وأدوية مهدئة لحركة الطفل وتفادي الصراخ والتشنج"
+                    ],
+                    correctIndex: 1,
+                    explanation: "رعاية طفل توحدي مجهدة جداً للأسر وعادة ما يعاني الوالدان من الاحتراق النفسي؛ لذا يسعى المرشد لدعمهم بالمرونة والتقبل وتدريبهم لفهم سلوكيات طفلهم كلغة للتعبير."
+                },
+                {
+                    text: "ما هو التوجيه السلوكي والتربوي السليم الذي يقدمه المرشد النفسي لأسرة الطفل الكفيف لضمان حماية روحه الاستقلالية ومواجهة مخاوف البيئة؟",
+                    category: "إرشاد أسر المكفوفين وتأهيلهم",
+                    options: [
+                        "منع الطفل الكفيف من الحركة بمفرده نهائياً بالمنزل لحمايته التامة من السقوط والاصطدام",
+                        "الكف التام عن الحماية الزائدة المفرطة وإقناع الأهل بأن 'التعثر والسقوط في بعض الأحيان هو طريق التعلم الفعلي للحركة والتوجه'",
+                        "توجيه الأسرة للقيام بكافة المهام الشخصية (كالأكل وارتداء الملابس) نيابة عن الطفل للأبد",
+                        "تزويد الطفل بمعينات تكنولوجية مكبرة وقراءة الكتب البصرية الملونة له بصوت عالي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "الحماية الزائدة تخنق دافع الإنجاز لدى الكفيف وتغرس به العجز والاعتمادية والوجل من الفضاء؛ لذا يدرب المرشد الأسرة على الإشراف الحذر من بعيد والسماح للطفل بالتجربة والوقوع لبناء استقلال حركي متين."
+                },
+                {
+                    text: "عند العمل السيكولوجي مع ذوي صعوبات التعلم، تتركز الأولويات الإرشادية في الممارسة التخصصية على:",
+                    category: "إرشاد صعوبات التعلم والتقدير الأكاديمي",
+                    options: [
+                        "تعديل سلوكيات نوبات الغضب الخارجية وفرض عقود سلوك صارمة ومقيدة بالصف الدراسي العادي",
+                        "إعادة بناء الثقة بالذات وتعديل مفهوم الذات الأكاديمي، وخفض قلق الامتحانات، وتوعية الأهل بوقف الضغط الأكاديمي والمقارنة بالأقران",
+                        "صرف معينات سمعية بصرية وأطراف صناعية مجهزة برمجياً لرفع كفاءتهم بالصف",
+                        "تطبيق برامج الإرشاد باللعب والدمج المكاني الحصري لمنع احتكاكهم بالأقران العاديين"
+                    ],
+                    correctIndex: 1,
+                    explanation: "تكرار الفشل الأكاديمي يوصم أطفال صعوبات التعلم بالكسل أو الغباء، فيتآكل تقديرهم الذاتي. ويركز المرشد بقوة على تحسين صورتهم الأكاديمية ونقاط قوتهم ووقف لوم وجلد الذات والمقارنات القاسية."
+                },
+                {
+                    text: "أي من المبادئ الأخلاقية والمهنية الأساسية يلتزم بها المرشد النفسي تجاه حماية خصوصية الطفل ذي الاحتياجات الخاصة وعائلته بالبيئة الإرشادية؟",
+                    category: "أخلاقيات الممارسة الإرشادية",
+                    options: [
+                        "التقبل المشروط والاستعجال المستمر لسرعة تحسن الحالات المعقدة",
+                        "السرية التامة والتقبل غير المشروط لشخص وقدرات العميل والصبر على معدل النمو البطيء",
+                        "مشاركة وتداول تفاصيل الحالات الطبية للطفل مع عائلات أقران الدمج لتبادل الفهم والخبرة",
+                        "إجبار الفرد على اختيار التوجه المهني الذي يفضله المرشد لسرعة إنهاء التأهيل"
+                    ],
+                    correctIndex: 1,
+                    explanation: "السرية والتقبل الدافئ غير المقيد بمدى سلامة أو تشوه الجسد هما ركائز العقد الإرشادي الموثوق، وبدونهما يعجز العميل وأسرته عن التعبير والتجاوب والنمو التكيفي."
+                },
+                {
+                    text: "ما الفارق الرئيسي والتربوي الحاسم بين الفنيات المعرفية والفنيات السلوكية عند التدخل مع حالات ذوي الإعاقة العقلية الشديدة والعميقة؟",
+                    category: "تحليل كفاءة الفنيات التربوية",
+                    options: [
+                        "الفنيات المعرفية تحقق نتائج أسرع لتركيزها على تنشيط خلايا الفص الجبهي جراحياً",
+                        "الفنيات السلوكية هي الأنسب والأنجح لتركيزها على الفعل والنشاط والتعزيز المباشر، بينما تفشل الفنيات المعرفية تماماً لطلبها مهارات تفكير وتجريد عليا لا تتوفر لديهم",
+                        "الفنيات المعرفية تناسب الأفراد ذوي القدرات الحركية الضعيفة وسرعة التعب والسقوط المستمر",
+                        "لا يوجد أي فارق تربوي ويخضع كلاهما لنفس الفلسفة والمدخل التشخيصي النوعي"
+                    ],
+                    correctIndex: 1,
+                    explanation: "ذوو الإعاقة الذهنية الشديدة والعميقة يعجز تفكيرهم عن فهم المفاهيم المجردة ونقد الأفكار المعرفية؛ لذا تعد الفنيات السلوكية القائمة على تشكيل السلوك والتعزيز والنشاط المباشر والعملي هي البوابة الوحيدة لتعلمهم واستقلالهم."
+                },
+                {
+                    text: "استخدام جداول النشاط المصورة المنسقة، وقصص التواصل الاجتماعي لتبسيط توقعات البيئة، يعتبر تدخلاً إرشادياً وتربوياً مذهلاً لتأهيل طفل يعاني من:",
+                    category: "استراتيجيات التوحد والتمكين",
+                    options: [
+                        "الشلل النصفي الطولي والقصور العضلي الحركي المكتسب",
+                        "اضطراب طيف التوحد (ASD) لمساعدته على التنبؤ بالأحداث وتفكيك الرموز الاجتماعية",
+                        "عسر الحساب وتشتت الإدراك البصري (صعوبات التعلم الخاصة)",
+                        "الاضطرابات الانفعالية السلوكية الخارجية وظهور الغضب الحاد"
+                    ],
+                    correctIndex: 1,
+                    explanation: "أطفال التوحد يفضلون التواصل والترتيب البصري الواضح لقصور فهمهم للتلميحات اللفظية؛ لذا تساعدهم جداول النشاط المصورة على التنبؤ بيومهم مما يزيل توترهم ونوبات غضبهم بشكل ممتاز."
+                },
+                {
+                    text: "يقوم \"المنحى الانتقائي\" الرصين في تأهيل ذوي الاحتياجات الخاصة عند تطبيقه علمياً بمستوى فلسفي متقدم على ركنين أساسيين هما:",
+                    category: "التوليف والمنهجية العلمية",
+                    options: [
+                        "التمكن العلمي الواسع من المدارس المقتبس منها، وجعل الأولوية القصوى والوحيدة للاحتياج الحقيقي للعميل في الوقت الراهن",
+                        "إشراك الأقران في فصول الدمج لصياغة خطة العقاب السلوكي المقررة بالمدرسة",
+                        "تفادي إرشاد الأسرة والتركيز الحصري والسريري على معالجة الخلل العضوي فسيولوجياً",
+                        "استخدام نفس التوليف والدمج الإرشادي لجميع الأطفال ذوي الإعاقة الذهنية البسيطة والشديدة"
+                    ],
+                    correctIndex: 0,
+                    explanation: "الركن الأساسي للتوليف الانتقائي المتكامل هو تزاوج العلم والمرونة؛ فيملك المرشد تمكناً دقيقاً من فنيات ونظريات التحليل النفسي والسلوكي والمعرفي والواقعي ويصيغها بذكاء كمرونة تخدم المسترشد كأولوية قصوى."
+                }
+            ]
+        };
+
+        // State variables for Active Session
+        let activeQuizKey = '';
+        let activeQuestions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; // key: question index, value: selected option index
+        let quizTimerInterval = null;
+        let timeElapsed = 0; // seconds
+        let quizDuration = 30 * 60; // 30 minutes default for chapters, 60 minutes for comprehensive
+        let totalStats = {
+            avgScore: 0,
+            takenCount: 0,
+            totalTime: 0, // minutes
+            gradeBadge: 'مبتدئ المعرفة'
+        };
+
+        // Initialize state from localStorage
+        function loadStatsFromStorage() {
+            const savedStats = localStorage.getItem('psychology_quiz_stats');
+            if (savedStats) {
+                totalStats = JSON.parse(savedStats);
+                updateStatsUI();
+            }
+        }
+
+        function saveStatsToStorage() {
+            localStorage.setItem('psychology_quiz_stats', JSON.stringify(totalStats));
+            updateStatsUI();
+        }
+
+        function updateStatsUI() {
+            document.getElementById('stat-avg').innerText = totalStats.avgScore > 0 ? `${totalStats.avgScore}%` : '--%';
+            document.getElementById('stat-count').innerText = totalStats.takenCount;
+            document.getElementById('stat-time').innerText = totalStats.totalTime > 0 ? `${totalStats.totalTime} دقيقة` : '--';
+            
+            // Adjust cognitive badge dynamically
+            let badge = 'مبتدئ المعرفة';
+            if (totalStats.takenCount >= 1 && totalStats.avgScore >= 85) badge = 'أستاذ متميز 🎓';
+            else if (totalStats.takenCount >= 1 && totalStats.avgScore >= 70) badge = 'باحث مجتهد 📝';
+            else if (totalStats.takenCount >= 1 && totalStats.avgScore >= 50) badge = 'مساعد باحث 📚';
+            totalStats.gradeBadge = badge;
+            document.getElementById('stat-badge').innerText = badge;
+        }
+
+        // Generate Chapter cards in Dashboard dynamically
+        const chaptersData = [
+            { key: 'chapter1', num: 'الأول', title: 'الوحدة الأولى: مدخل السيكولوجيا والتشريع', subtitle: 'القصور، العجز، الإعاقة، الاتجاهات التاريخية، القوانين ونظام الكوتا.' },
+            { key: 'chapter2', num: 'الثاني', title: 'الوحدة الثانية: التصنيف والخصائص النفسية', subtitle: 'الإعاقة العقلية، السمعية، البصرية، الحركية، التوحد، وصعوبات التعلم.' },
+            { key: 'chapter3', num: 'الثالث', title: 'الوحدة الثالثة: الدمج التربوي والتكيف النفسي', subtitle: 'مستويات الدمج مكاني واجتماعي وأكاديمي، ومراحل التكيف والقبول النفسي.' },
+            { key: 'chapter4', num: 'الرابع', title: 'الوحدة الرابعة: الأبعاد النفسية والاجتماعية', subtitle: 'صورة الجسم، وصمة العار، العجز المتعلم، والدروس المستفادة من واينماير وهيلين.' },
+            { key: 'chapter5', num: 'الخامس', title: 'الوحدة الخامسة: التدخل والإرشاد النفسي', subtitle: 'التوليف الإرشادي، الإرشاد باللعب والواقع، السيكودراما، ومعايير اختيار الفنيات.' }
+        ];
+
+        function renderChapterCards() {
+            const grid = document.getElementById('chapter-cards-grid');
+            grid.innerHTML = '';
+            chaptersData.forEach((ch, idx) => {
+                const cardHtml = `
+                    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-primary-400 dark:hover:border-primary-700 transition-all duration-300">
+                        <div class="space-y-2">
+                            <span class="inline-flex items-center bg-primary-100 dark:bg-primary-950/40 text-primary-700 dark:text-primary-300 text-xs px-2.5 py-1 rounded-lg font-bold">الفصل ${ch.num}</span>
+                            <h3 class="font-extrabold text-slate-900 dark:text-slate-100 leading-tight text-sm sm:text-base">${ch.title}</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-semibold line-clamp-3">${ch.subtitle}</p>
+                        </div>
+                        <div class="pt-2 flex items-center justify-between gap-4 border-t border-slate-100 dark:border-slate-800/80">
+                            <span class="text-xs font-bold text-slate-400">30 سؤال MCQ</span>
+                            <button onclick="startQuiz('${ch.key}')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 dark:hover:text-white transition-all font-bold text-xs flex items-center gap-1">
+                                ابدأ التقييم
+                                <svg class="w-3.5 h-3.5 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHtml;
+            });
+        }
+
+        // Start Quiz Session
+        function startQuiz(quizKey) {
+            playSynthTone('click');
+            activeQuizKey = quizKey;
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            timeElapsed = 0;
+
+            if (quizKey === 'comprehensive') {
+                // Generate Comprehensive Exam (60 Questions: select 12 random from each of the 5 chapters)
+                activeQuestions = generateComprehensiveSet();
+                quizDuration = 60 * 60; // 60 minutes
+                document.getElementById('active-quiz-title').innerText = "🏆 امتحان الفاينال الشامل";
+                document.getElementById('active-quiz-subtitle').innerText = "مزيج عشوائي متوازن من كافة أبعاد المقرر الدراسية";
+            } else {
+                // Load Chapter specific questions
+                activeQuestions = shuffleArray([...quizDatabase[quizKey]]).slice(0, 30); // shuffle and slice 30 questions
+                quizDuration = 30 * 60; // 30 minutes
+                const chapterInfo = chaptersData.find(c => c.key === quizKey);
+                document.getElementById('active-quiz-title').innerText = chapterInfo.title;
+                document.getElementById('active-quiz-subtitle').innerText = "تقييم تحليلي دقيق ومطابق للامتحانات الكلية";
+            }
+
+            // Show active quiz screen, hide others
+            document.getElementById('dashboard-view').classList.add('hidden');
+            document.getElementById('results-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+
+            renderQuestion();
+            renderQuestionMap();
+            startTimer();
+        }
+
+        // Helper to shuffle questions/options
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Helper to generate comprehensive set
+        function generateComprehensiveSet() {
+            let compiled = [];
+            // Select exactly 12 questions from each of the 5 chapters to make up 60 questions
+            chaptersData.forEach(ch => {
+                const shuffled = shuffleArray([...quizDatabase[ch.key]]);
+                compiled.push(...shuffled.slice(0, 12));
+            });
+            return shuffleArray(compiled); // shuffle the unified 60 questions pool
+        }
+
+        // Render Active Question
+        function renderQuestion() {
+            const currentQ = activeQuestions[currentQuestionIndex];
+            
+            // Question text
+            document.getElementById('question-category').innerText = currentQ.category || "تحليل مفاهيمي";
+            document.getElementById('question-text').innerText = currentQ.text;
+
+            // Render options
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            currentQ.options.forEach((option, idx) => {
+                const optionLetter = ['أ', 'ب', 'ج', 'د'][idx];
+                const isSelected = userAnswers[currentQuestionIndex] === idx;
+                
+                // Set default styles, classes
+                let btnClass = isSelected 
+                    ? "border-primary-500 bg-primary-50/50 dark:bg-primary-950/20 text-primary-700 dark:text-primary-300" 
+                    : "border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 text-slate-700 dark:text-slate-300";
+
+                const optHtml = `
+                    <button id="opt-btn-${idx}" onclick="selectOption(${idx})" class="w-full p-4 rounded-2xl border text-right transition-all font-bold text-xs sm:text-sm flex items-start gap-3 outline-none focus:ring-2 focus:ring-primary-500/20 ${btnClass}">
+                        <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center font-extrabold text-xs shrink-0 select-none">${optionLetter}</span>
+                        <span class="leading-relaxed pt-0.5">${option}</span>
+                    </button>
+                `;
+                container.innerHTML += optHtml;
+            });
+
+            // Adjust buttons visibility
+            document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
+            
+            const isAnswered = userAnswers[currentQuestionIndex] !== undefined;
+            if (isAnswered) {
+                showExplanationBox();
+            } else {
+                hideExplanationBox();
+            }
+
+            // Update Progress Bar
+            const progressNum = currentQuestionIndex + 1;
+            const percent = Math.round((progressNum / activeQuestions.length) * 100);
+            document.getElementById('progress-text').innerText = `سؤال ${progressNum} من ${activeQuestions.length}`;
+            document.getElementById('progress-percent').innerText = `${percent}% منجز`;
+            document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+
+            // Scroll card to top softly
+            document.getElementById('question-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Option Select Action
+        function selectOption(optIndex) {
+            // Lock option selection if already answered/checked
+            if (userAnswers[currentQuestionIndex] !== undefined) return;
+            
+            playSynthTone('click');
+            userAnswers[currentQuestionIndex] = optIndex;
+            
+            // Re-render to show selected active state
+            renderQuestion();
+            updateMapBubbles();
+        }
+
+        // Verify/Check Answer Button
+        function checkAnswer() {
+            if (userAnswers[currentQuestionIndex] === undefined) {
+                // Must select option first warning
+                playSynthTone('wrong');
+                return;
+            }
+            playSynthTone('click');
+            showExplanationBox();
+        }
+
+        function showExplanationBox() {
+            const currentQ = activeQuestions[currentQuestionIndex];
+            const chosenIdx = userAnswers[currentQuestionIndex];
+            const correctIdx = currentQ.correctIndex;
+
+            // Highlight selected options
+            currentQ.options.forEach((opt, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                if (!btn) return;
+                
+                // Clear any state classes
+                btn.className = btn.className.replace(/border-primary-500|bg-primary-50\/50|dark:bg-primary-950\/20|text-primary-700|dark:text-primary-300|border-slate-200|dark:border-slate-800/g, '');
+                
+                if (idx === correctIdx) {
+                    // Correct green styling
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50/50', 'dark:bg-emerald-950/20', 'text-emerald-700', 'dark:text-emerald-300');
+                    // update label
+                    const lbl = btn.querySelector('span');
+                    lbl.className = "w-6 h-6 rounded-lg bg-emerald-500 text-white flex items-center justify-center font-extrabold text-xs shrink-0 select-none";
+                    lbl.innerHTML = "✓";
+                } else if (idx === chosenIdx && chosenIdx !== correctIdx) {
+                    // Incorrect red styling
+                    btn.classList.add('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20', 'text-rose-700', 'dark:text-rose-300');
+                    // update label
+                    const lbl = btn.querySelector('span');
+                    lbl.className = "w-6 h-6 rounded-lg bg-rose-500 text-white flex items-center justify-center font-extrabold text-xs shrink-0 select-none";
+                    lbl.innerHTML = "✗";
+                } else {
+                    btn.classList.add('border-slate-100', 'dark:border-slate-900', 'opacity-50');
+                }
+            });
+
+            // Play correct/wrong chime once on selection check
+            const checkedState = document.getElementById('explanation-box').classList.contains('hidden');
+            if (checkedState) {
+                if (chosenIdx === correctIdx) {
+                    playSynthTone('correct');
+                } else {
+                    playSynthTone('wrong');
+                }
+            }
+
+            // Fill & display explanation
+            document.getElementById('explanation-text').innerText = currentQ.explanation;
+            document.getElementById('explanation-box').classList.remove('hidden');
+
+            // Toggle controls buttons
+            document.getElementById('check-btn').classList.add('hidden');
+            
+            // If it's the last question, show 'انهاء التقييم' instead of 'التالي'
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.classList.remove('hidden');
+            if (currentQuestionIndex === activeQuestions.length - 1) {
+                nextBtn.innerText = "إنهاء الاختبار وعرض النتائج";
+            } else {
+                nextBtn.innerText = "التالي";
+            }
+            
+            updateMapBubbles();
+        }
+
+        function hideExplanationBox() {
+            document.getElementById('explanation-box').classList.add('hidden');
+            document.getElementById('check-btn').classList.remove('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+        }
+
+        // Navigation controls actions
+        function goToNextQuestion() {
+            playSynthTone('click');
+            if (currentQuestionIndex < activeQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                // Final submission
+                finishQuiz();
+            }
+        }
+
+        function goToPrevQuestion() {
+            playSynthTone('click');
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        // Jump to specific bubble index
+        function jumpToQuestion(idx) {
+            playSynthTone('click');
+            currentQuestionIndex = idx;
+            renderQuestion();
+        }
+
+        // Dynamic Quick navigation map
+        function renderQuestionMap() {
+            const mapContainer = document.getElementById('question-nav-map');
+            mapContainer.innerHTML = '';
+            
+            activeQuestions.forEach((_, idx) => {
+                const bubbleHtml = `
+                    <button id="nav-bubble-${idx}" onclick="jumpToQuestion(${idx})" class="w-8 h-8 rounded-lg border text-xs font-bold transition-all shrink-0 flex items-center justify-center hover:scale-[1.05] active:scale-[0.95]">
+                        ${idx + 1}
+                    </button>
+                `;
+                mapContainer.innerHTML += bubbleHtml;
+            });
+            updateMapBubbles();
+        }
+
+        function updateMapBubbles() {
+            activeQuestions.forEach((_, idx) => {
+                const bubble = document.getElementById(`nav-bubble-${idx}`);
+                if (!bubble) return;
+                
+                const isSelected = userAnswers[idx] !== undefined;
+                const isActive = idx === currentQuestionIndex;
+                const isCorrect = isSelected && userAnswers[idx] === activeQuestions[idx].correctIndex;
+                const hasExplanationOpened = isSelected; // verified/locked
+
+                // Clear styles
+                bubble.className = "w-8 h-8 rounded-lg border text-xs font-bold transition-all shrink-0 flex items-center justify-center hover:scale-[1.05] active:scale-[0.95] ";
+
+                if (isActive) {
+                    bubble.classList.add('border-primary-500', 'ring-2', 'ring-primary-500/20', 'text-primary-700', 'dark:text-primary-300', 'font-extrabold');
+                } else if (hasExplanationOpened) {
+                    if (isCorrect) {
+                        bubble.classList.add('bg-emerald-500', 'border-emerald-500', 'text-white');
+                    } else {
+                        bubble.classList.add('bg-rose-500', 'border-rose-500', 'text-white');
+                    }
+                } else if (isSelected) {
+                    bubble.classList.add('bg-primary-100', 'border-primary-100', 'text-primary-800');
+                } else {
+                    bubble.classList.add('border-slate-200', 'dark:border-slate-800', 'text-slate-400', 'dark:text-slate-500');
+                }
+            });
+        }
+
+        // Countdown Timer Logic
+        function startTimer() {
+            clearInterval(quizTimerInterval);
+            const display = document.getElementById('quiz-timer');
+            const dot = document.getElementById('timer-dot');
+            const badge = document.getElementById('timer-badge');
+            
+            // clear urgent states
+            badge.className = badge.className.replace(/border-rose-200|dark:border-rose-950|text-rose-600|dark:text-rose-400|bg-rose-50/g, '');
+            dot.className = "w-2.5 h-2.5 rounded-full bg-primary-500 animate-pulse inline-block";
+
+            let secondsRemaining = quizDuration;
+            
+            function tick() {
+                const minutes = Math.floor(secondsRemaining / 60);
+                const seconds = secondsRemaining % 60;
+                display.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                timeElapsed = quizDuration - secondsRemaining;
+
+                // Warning state for remaining minutes (< 3 minutes)
+                if (secondsRemaining < 180) {
+                    badge.classList.add('border-rose-200', 'dark:border-rose-950', 'text-rose-600', 'dark:text-rose-400', 'bg-rose-50/50', 'dark:bg-rose-950/10');
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping inline-block";
+                }
+
+                if (secondsRemaining <= 0) {
+                    clearInterval(quizTimerInterval);
+                    finishQuiz();
+                }
+                secondsRemaining--;
+            }
+
+            tick();
+            quizTimerInterval = setInterval(tick, 1000);
+        }
+
+        // Finish/Submit Active Session
+        function finishQuiz() {
+            clearInterval(quizTimerInterval);
+            playSynthTone('correct');
+
+            // Calculations
+            let correctCount = 0;
+            activeQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correctIndex) {
+                    correctCount++;
+                }
+            });
+
+            const percent = Math.round((correctCount / activeQuestions.length) * 100);
+            const timeSpentMin = Math.round(timeElapsed / 60) || 1;
+
+            // Update user global stats
+            totalStats.takenCount++;
+            totalStats.totalTime += timeSpentMin;
+            // Weighted average score
+            totalStats.avgScore = totalStats.avgScore === 0 ? percent : Math.round((totalStats.avgScore + percent) / 2);
+            saveStatsToStorage();
+
+            // Populate Results view
+            document.getElementById('result-quiz-title').innerText = activeQuizKey === 'comprehensive' ? "🏆 امتحان الفاينال الشامل" : chaptersData.find(c => c.key === activeQuizKey).title;
+            document.getElementById('result-percent').innerText = `${percent}%`;
+            document.getElementById('result-total-q').innerText = activeQuestions.length;
+            document.getElementById('result-correct').innerText = correctCount;
+            document.getElementById('result-time').innerText = `${Math.floor(timeElapsed / 60)}د ${timeElapsed % 60}ث`;
+
+            // Adjust percentage gauge
+            const circle = document.getElementById('gauge-circle');
+            circle.style.strokeDasharray = `${percent} 100`;
+
+            // Adjust badge result text
+            const badge = document.getElementById('result-badge');
+            if (percent >= 90) { badge.innerText = "امتياز مع مرتبة الشرف 🏆"; badge.className = "text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400"; }
+            else if (percent >= 80) { badge.innerText = "امتياز ⭐️"; badge.className = "text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400"; }
+            else if (percent >= 65) { badge.innerText = "جيد جداً 👍"; badge.className = "text-xs font-bold px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-950 text-primary-800 dark:text-primary-400"; }
+            else if (percent >= 50) { badge.innerText = "مقبول 📝"; badge.className = "text-xs font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-400"; }
+            else { badge.innerText = "يحتاج لإعادة مراجعة 📚"; badge.className = "text-xs font-bold px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-400"; }
+
+            // Render interactive Review List cards
+            renderReviewList();
+
+            // Transition screens
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('results-view').classList.remove('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Review List
+        function renderReviewList() {
+            const list = document.getElementById('answers-review-list');
+            list.innerHTML = '';
+
+            activeQuestions.forEach((q, idx) => {
+                const isSelected = userAnswers[idx] !== undefined;
+                const chosenIdx = userAnswers[idx];
+                const correctIdx = q.correctIndex;
+                const isCorrect = isSelected && chosenIdx === correctIdx;
+
+                const cardClass = isCorrect 
+                    ? "border-emerald-200 dark:border-emerald-950/80 bg-emerald-50/10 dark:bg-emerald-950/5" 
+                    : "border-rose-200 dark:border-rose-950/80 bg-rose-50/10 dark:bg-rose-950/5";
+
+                const stateBadge = isCorrect 
+                    ? `<span class="inline-flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400 text-[10px] px-2 py-0.5 rounded-md font-bold">إجابة صحيحة ✓</span>`
+                    : `<span class="inline-flex items-center gap-1 bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-400 text-[10px] px-2 py-0.5 rounded-md font-bold">إجابة خاطئة ✗</span>`;
+
+                const chosenText = isSelected ? q.options[chosenIdx] : "لم يتم تحديد خيار";
+                const correctText = q.options[correctIdx];
+
+                const reviewHtml = `
+                    <div class="rounded-2xl border ${cardClass} p-5 space-y-4 shadow-sm">
+                        <div class="flex items-start justify-between gap-4">
+                            <span class="text-xs font-extrabold text-slate-400">سؤال ${idx + 1}</span>
+                            ${stateBadge}
+                        </div>
+                        <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 leading-relaxed">${q.text}</h4>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-100/60 dark:bg-slate-800/60 border border-slate-200/50 dark:border-slate-800 font-semibold">
+                                <span class="text-slate-400 block mb-0.5 font-bold">إجابتك المختارة:</span>
+                                <span class="${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'} font-bold">${chosenText}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-100/60 dark:bg-slate-800/60 border border-slate-200/50 dark:border-slate-800 font-semibold">
+                                <span class="text-slate-400 block mb-0.5 font-bold">الإجابة الصحيحة المعتمدة:</span>
+                                <span class="text-emerald-600 dark:text-emerald-400 font-bold">${correctText}</span>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-slate-100/40 dark:bg-slate-800/30 p-4 border border-slate-200/30 dark:border-slate-800/30 text-xs sm:text-sm text-slate-500 dark:text-slate-300 leading-relaxed font-semibold">
+                            <strong class="text-slate-700 dark:text-slate-200 block mb-1">الشرح الأكاديمي والتحليل:</strong>
+                            ${q.explanation}
+                        </div>
+                    </div>
+                `;
+                list.innerHTML += reviewHtml;
+            });
+        }
+
+        // Exit / Back controls
+        function confirmExit() {
+            playSynthTone('click');
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeExitModal() {
+            playSynthTone('click');
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function exitQuizConfirmed() {
+            clearInterval(quizTimerInterval);
+            playSynthTone('click');
+            document.getElementById('confirm-modal').classList.add('hidden');
+            goToDashboard();
+        }
+
+        function goToDashboard() {
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('results-view').classList.add('hidden');
+            document.getElementById('dashboard-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartActiveQuiz() {
+            startQuiz(activeQuizKey);
+        }
+
+        // On Load initialization
+        window.onload = function() {
+            loadStatsFromStorage();
+            renderChapterCards();
+        }
+    </script>
+</body>
+</html>
